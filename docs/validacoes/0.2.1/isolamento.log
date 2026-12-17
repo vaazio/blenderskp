@@ -1,0 +1,23 @@
+BLENDER 5.3.0
+CYCLE 1 issues []
+CYCLE 2 issues []
+PASS INF-04
+SHADOWS 1 ('SKP_ShadowWorld', True, False, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+LIVE PREVIEW 1
+FAIL scene after exit ('World', True, True, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') expected ('World', True, True, (('Light', 1000.0, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+EXIT 1 ('World', True, True, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') ['scene after exit']
+SHADOWS 2 ('World', True, True, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+FAIL shared scene ('World', True, True, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') expected ('World', True, True, (('Light', 1000.0, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+LIVE PREVIEW 2
+FAIL scene after exit ('World', True, True, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') expected ('World', True, True, (('Light', 1000.0, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+EXIT 2 ('World', True, True, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') ['scene after exit', 'shared scene', 'scene after exit']
+Traceback (most recent call last):
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_inf_isolation.py", line 152, in tick
+    return next(steps)
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_inf_isolation.py", line 145, in run
+    assert not issues,issues
+           ^^^^^^^^^^
+AssertionError: ['scene after exit', 'shared scene', 'scene after exit']
+00:11.326  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

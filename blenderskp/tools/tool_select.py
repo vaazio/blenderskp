@@ -25,7 +25,6 @@ from ..vcb import OVERLAY_STATE
 from .cad_geometry import get_bridge_edge_layer, get_virtual_face, is_bridge_edge_bm, is_loose_mesh
 from .inference import _find_screen_snap, raycast_scene
 
-_bindings = []
 _last_click = None  # (target_ptr_pair, monotonic_time, (x, y), obj_ptr_or_None, click_count, kind)
 _CONTEXT_FACE_INDEX = -1
 _MARQUEE_STATE: dict = {"active": False, "start": (0, 0), "end": (0, 0), "crossing": False}
@@ -1306,15 +1305,6 @@ def register():
         bpy.utils.register_class(cls)
     if not bpy.app.background and _MARQUEE_HANDLE is None:
         _MARQUEE_HANDLE = bpy.types.SpaceView3D.draw_handler_add(_draw_marquee_2d, (), 'WINDOW', 'POST_PIXEL')
-    config = bpy.context.window_manager.keyconfigs.addon
-    if config:
-        km = config.keymaps.new(name='3D View', space_type='VIEW_3D')
-        # Unified LEFTMOUSE PRESS handles BOTH click (1x/2x/3x) AND drag (Window L->R / Crossing R->L)
-        # with zero PRESS vs CLICK_DRAG shadowing!
-        item = km.keymap_items.new("skp.select_click", 'LEFTMOUSE', 'PRESS', any=True, head=True)
-        _bindings.append((km, item))
-        rmb = km.keymap_items.new("skp.context_menu", 'RIGHTMOUSE', 'PRESS', head=True)
-        _bindings.append((km, rmb))
 
 
 def unregister():
@@ -1324,8 +1314,5 @@ def unregister():
     if _MARQUEE_HANDLE is not None:
         bpy.types.SpaceView3D.draw_handler_remove(_MARQUEE_HANDLE, 'WINDOW')
         _MARQUEE_HANDLE = None
-    while _bindings:
-        km, item = _bindings.pop()
-        km.keymap_items.remove(item)
     for cls in reversed(CLASSES):
         bpy.utils.unregister_class(cls)

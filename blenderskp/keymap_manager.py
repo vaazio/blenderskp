@@ -107,6 +107,14 @@ def install_sketchup_keymaps():
 
     # Cover navigation and the exit button even in other native editing modes.
     v3d_km = kc.keymaps.new(name='3D View', space_type='VIEW_3D')
+    # Selection and its context menu share the mode lifetime. Install before
+    # chrome so head=True still gives the overlay priority over model clicks.
+    for operator, key, any_mod in (
+        ('skp.select_click', 'LEFTMOUSE', True),
+        ('skp.context_menu', 'RIGHTMOUSE', False),
+    ):
+        item = v3d_km.keymap_items.new(operator, key, 'PRESS', any=any_mod, head=True)
+        _ADDED_KEYMAPS.append((v3d_km, item))
     # Transparent SketchUp MMB Orbit/Pan/2x-Center & Scroll Zoom to cursor (below skp.chrome!)
     mmb_item = v3d_km.keymap_items.new('skp.mmb_navigate', 'MIDDLEMOUSE', 'PRESS', any=True, head=True)
     _ADDED_KEYMAPS.append((v3d_km, mmb_item))
