@@ -85,6 +85,8 @@ def enter(context, obj):
     obj.select_set(True)
     context.view_layer.objects.active = obj
     bpy.ops.object.mode_set(mode='EDIT')
+    # Entering a container must not revive face selections from earlier edits.
+    bpy.ops.mesh.select_all(action='DESELECT')
     sync_visibility(context)
     return True
 
@@ -92,11 +94,14 @@ def enter(context, obj):
 def leave(context):
     obj = context.edit_object
     path = container_path(obj)
+    if path and path[-1] == obj:
+        bpy.ops.mesh.select_all(action='DESELECT')
     release(context)
     bpy.ops.object.mode_set(mode='OBJECT')
     if len(path) > 1 and path[-1] == obj:
         enter(context, path[-2])
     elif path and path[-1] == obj:
         for selected in list(context.selected_objects):
-            if selected != obj and obj in container_path(selected):
+            if obj in container_path(selected):
                 selected.select_set(False)
+        context.view_layer.objects.active = None

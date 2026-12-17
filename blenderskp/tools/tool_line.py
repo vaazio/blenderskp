@@ -259,6 +259,11 @@ class SKP_OT_tool_line(Operator):
                 context.scene.skp.vcb_buffer = ""
                 self._refresh_preview(context, mouse_xy)
                 return {'RUNNING_MODAL'}
+            # In an open container Esc cancels the chain, Space switches to Select.
+            if event.type == 'ESC' and context.edit_object is not None:
+                from .cad_geometry import container_path
+                if container_path(context.edit_object):
+                    return {'RUNNING_MODAL'}
             self._finish(context)
             bpy.ops.skp.tool_select()
             return {'FINISHED'}

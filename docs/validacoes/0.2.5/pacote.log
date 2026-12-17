@@ -1,0 +1,20 @@
+PASS 52
+PASS 53
+Packaged: /home/vd/IA/CODE/BLENDERSKP/dist/blenderskp-0.2.5.zip (311196 bytes)
+dac35f164a95e5d1811690a94cbc4cb1460bf926af94262d94fef276ecbe0203  /home/vd/IA/CODE/BLENDERSKP/dist/blenderskp-0.2.5.zip
+Success parsing TOML in "/home/vd/IA/CODE/BLENDERSKP/dist/blenderskp-0.2.5.zip"
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+Success parsing TOML in "/home/vd/IA/CODE/BLENDERSKP/dist/blenderskp-0.2.5.zip"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+323d98f4198ae7d43224a4ec0877a9c558d732f509c5beba62d729af3c0421b3
+54 identical
+extra []
+STATUS Reinstalled "blenderskp"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+PASS 0.2.5 registration
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+323d98f4198ae7d43224a4ec0877a9c558d732f509c5beba62d729af3c0421b3
+54 identical
+extra []

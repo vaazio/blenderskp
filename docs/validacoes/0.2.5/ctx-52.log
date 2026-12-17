@@ -1,0 +1,20 @@
+BLENDER 5.2.6 LTS
+ROOT HIT Outer
+STATE enter-group EDIT_MESH objects ['Outer'] faces 0
+PASS outer entered
+STATE enter-component EDIT_MESH objects ['Inner'] faces 0
+PASS nested entered
+Warning: 1 × Draw window and swap: 4.6778 ms, average: 4.67783900 ms
+PASS Line Esc twice, Space returns to Select
+STATE esc EDIT_MESH objects ['Outer'] faces 0
+ESC <bpy_struct, Object("Outer") at 0x7f0eb035a420> True True False
+STATE menu OBJECT objects [] faces None
+PASS ESC and menu restore visibility and selection
+STATE outside-parent EDIT_MESH objects ['Outer'] faces 0
+STATE outside-root OBJECT objects [] faces None
+PASS outside clicks return one level at a time
+PASS native workspace exit during isolation
+PASS CTX
+00:11.497  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

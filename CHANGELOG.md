@@ -1,0 +1,45 @@
+# Histórico do BlenderSKP
+
+## [0.2.5](dist/blenderskp-0.2.5.zip) · 17/12/2026
+
+Ao editar grupos e componentes, a seleção interna anterior é limpa. Ao voltar à raiz por Esc, clique no vazio ou menu, o contêiner deixa de ficar selecionado. Dentro do contexto, Esc cancela a cadeia de Linha e mantém a ferramenta. Espaço volta a Select. [Comparação com o SketchUp 27.0.300](docs/validacoes/CTX-01.md) e [oito suítes](docs/validacoes/CTX.md) nos dois Blenders. [Validação do pacote](docs/validacoes/0.2.5/pacote.log) no Blender 5.2.6 LTS e 5.3.0. Instalada no Flatpak 5.3 com preferências preservadas.
+
+SHA-256 `dac35f164a95e5d1811690a94cbc4cb1460bf926af94262d94fef276ecbe0203`
+
+## [0.2.4](dist/blenderskp-0.2.4.zip) · 17/12/2026
+
+Seleção e edição de grupos e componentes aninhados por nível. Esc, clique no vazio e Close Group/Component com Select retornam ao pai. Novos controles de visibilidade para o restante do modelo e instâncias vinculadas. [Seis suítes locais](docs/validacoes/CTX.md) passaram no Blender 5.2.6 LTS e 5.3.0. Manifesto validado nos dois. Instalada no Flatpak 5.3. Comparação com o SketchUp pendente.
+
+SHA-256 `4cc774bfe046e50b21d1354535648e89c0d808d0325f36314a721cf233e4b8cd`
+
+## [0.2.3](dist/blenderskp-0.2.3.zip) · 17/12/2026
+
+Proteção de malhas dentro de contêineres fechados pelo caminho dos ancestrais. [Geometria de contexto, linhas e Push/Pull](docs/validacoes/0.2.3/) passaram em Blender 5.2.6 LTS e 5.3.0. Manifesto validado no 5.3.0. Revisão intermediária.
+
+SHA-256 `032b4ff13c6a1cce95284a0d0049ef2276338028bd998c088a8e40854c25eabb`
+
+## [0.2.2](dist/blenderskp-0.2.2.zip) · 17/12/2026
+
+O sol auxiliar deixa a cena ao desligar sombras ou sair do BlenderSKP. A extensão preserva as propriedades das luzes gerenciadas anteriores e evita reutilizar o mundo do usuário por coincidência de nome. [Isolamento validado](docs/validacoes/INF-07.md) em Blender 5.2.6 LTS e 5.3.0. Instalada no Blender 5.3 Flatpak.
+
+SHA-256 `b2a7b675ab4f4dacaaf02e8667123864033b018988114727ee890daeef4e91ea`
+
+## [0.2.1](dist/blenderskp-0.2.1.zip) · 17/12/2026
+
+Registro dos atalhos de seleção e menu de contexto limitado ao modo SketchUp. [Dois ciclos de registro e saída](docs/validacoes/INF-04.md) passaram no Blender 5.3.0. Esta revisão intermediária ainda deixava o sol temporário na cena. Usar a 0.2.2.
+
+SHA-256 `c5be56bb8f78ac388005a49ed4432cfa3d0be5a82c18597c46d0a4744a5b93e7`
+
+## [0.2.0](dist/blenderskp-0.2.0.zip) · 17/12/2026
+
+Primeira referência do plano diretor. Preserva a interface, as ferramentas e o template disponíveis no início da investigação. Dos 53 arquivos do ZIP, apenas a versão no manifesto mudou em relação à 0.1.0. As diferenças de seleção e do [Push/Pull W3](docs/experimentos/W3.md) continuam sob investigação.
+
+- Blender 5.3.0 Flatpak validou o manifesto e registrou a extensão. Os 53 arquivos instalados coincidem com o pacote. Preferências preservadas. A compatibilidade declarada com 5.2 ainda precisa de verificação.
+- O empacotador lê a versão do manifesto. Um ZIP publicado com conteúdo diferente bloqueia o reempacotamento sob o mesmo número. O instalador local usa o ZIP verificado e inclui o template.
+- SHA-256 `d220c7be825d4d23398e9c8987fe494f72194e4bac19e7cb84446ab17a16ae8c`
+
+## [0.1.0](dist/blenderskp-0.1.0.zip) · referência anterior
+
+Preservada para comparação e retorno à versão anterior.
+
+SHA-256 `328083f9635a06c6d960b584755e2d6431b62041efa27e83be776872119b979a`
