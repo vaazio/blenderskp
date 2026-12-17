@@ -1,0 +1,19 @@
+schema_version = "1.0.0"
+
+id = "blenderskp"
+version = "0.1.0"
+name = "BlenderSKP — SketchUp Interface & CAD Tools"
+tagline = "SketchUp-style viewport, tools and measurements"
+maintainer = "BlenderSKP Contributors"
+type = "add-on"
+
+blender_version_min = "5.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+tags = ["User Interface", "Modeling", "3D View"]
+
+[permissions]
+files = "Install the optional BlenderSKP application template"
