@@ -1,0 +1,16 @@
+BLENDER 5.3.0
+CYCLE 1 issues []
+CYCLE 2 issues []
+PASS INF-04
+SHADOWS 1 ('SKP_ShadowWorld', True, False, (('Light', 1000.0, False, False), ('SKP_Sun', 2.716874837875366, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+TARGET 1 1414 1073 (0.0, 141.3516845703125)
+LIVE PREVIEW 1
+EXIT 1 ('World', True, True, (('Light', 1000.0, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') []
+SHADOWS 2 ('World', True, True, (('Light', 1000.0, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS')
+TARGET 2 696 990 (0.0, 87.77008056640625)
+LIVE PREVIEW 2
+EXIT 2 ('World', True, True, (('Light', 1000.0, False, False), ('UserSun', 10.0, False, False)), 'METRIC', 'METERS') []
+PASS INF-05
+00:12.735  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

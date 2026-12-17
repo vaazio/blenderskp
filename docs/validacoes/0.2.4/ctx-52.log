@@ -1,0 +1,13 @@
+BLENDER 5.2.6 LTS
+ROOT HIT Outer
+PASS outer entered
+PASS nested entered
+Warning: 1 × Draw window and swap: 3.9606 ms, average: 3.96060201 ms
+ESC <bpy_struct, Object("Outer") at 0x7fb81d75a420> True True False
+PASS ESC and menu restore visibility and selection
+PASS outside clicks return one level at a time
+PASS native workspace exit during isolation
+PASS CTX
+00:10.203  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

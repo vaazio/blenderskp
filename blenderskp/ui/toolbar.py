@@ -44,7 +44,8 @@ LABELS = {
     'ed.undo': 'Undo', 'ed.redo': 'Redo', 'select_all': 'Select All',
     'select_none': 'Select None', 'delete_selected': 'Erase',
     'make_group': 'Make Group', 'make_component': 'Make Component',
-    'skp.explode_group': 'Explode',
+    'skp.explode_group': 'Explode', 'skp.exit_edit_context': 'Close Group/Component',
+    'hide_rest_of_model': 'Hide Rest of Model', 'hide_similar_components': 'Hide Similar Components',
     'skp.reverse_faces': 'Reverse Faces', 'skp.orient_faces': 'Orient Faces',
     'tray': 'Default Tray', 'skp.toggle_xray': 'X-Ray', 'back_edges': 'Back Edges',
     'monochrome': 'Monochrome', 'shadows': 'Shadows',
@@ -59,9 +60,10 @@ MENUS = {
     'File': ('wm.read_homefile', 'wm.open_mainfile', 'wm.save_mainfile',
              'wm.save_as_mainfile', 'TOPBAR_MT_file_import', 'TOPBAR_MT_file_export', 'exit'),
     'Edit': ('ed.undo', 'ed.redo', 'select_all', 'select_none', 'delete_selected',
-             'make_group', 'make_component', 'skp.explode_group',
+             'make_group', 'make_component', 'skp.explode_group', 'skp.exit_edit_context',
              'skp.reverse_faces', 'skp.orient_faces'),
-    'View': ('tray', 'monochrome', 'skp.toggle_xray', 'back_edges', 'shadows'),
+    'View': ('tray', 'monochrome', 'skp.toggle_xray', 'back_edges', 'shadows',
+             'hide_rest_of_model', 'hide_similar_components'),
     'Camera': (*GROUPS[-1], 'zoom_window', 'skp.toggle_projection',
                'ISO', 'TOP', 'FRONT', 'BACK', 'LEFT', 'RIGHT'),
     'Draw': ('line', 'arc', 'rectangle', 'circle'),
@@ -198,7 +200,8 @@ def draw():
                 rect(x, y, width, height, HOVER if hover else BAR)
                 rect(x, y, 1, height, EDGE)
                 rect(x+width-1, y, 1, height, EDGE)
-                text(label(key[1:]), x+9, y+7, width-14)
+                checked = key[1:] in {'hide_rest_of_model', 'hide_similar_components'} and getattr(skp,key[1:])
+                text(('✓ ' if checked else '')+label(key[1:]), x+9, y+7, width-14)
                 continue
             if active or hover or key == 'exit':
                 rect(x, y, width, height, ACTIVE if active else HOVER if hover else BAR,
@@ -237,6 +240,8 @@ def run(ctx, key):
     elif key == 'monochrome':
         skp = ctx.scene.skp
         skp.style_preset = 'ARCHITECTURAL' if skp.style_preset == 'MONOCHROME' else 'MONOCHROME'
+    elif key in {'hide_rest_of_model', 'hide_similar_components'}:
+        setattr(ctx.scene.skp, key, not getattr(ctx.scene.skp, key))
     elif key == 'shadows':
         ctx.scene.skp.shadows_enabled = not ctx.scene.skp.shadows_enabled
     elif key == 'help':

@@ -22,6 +22,14 @@ def _on_style_changed(self, context):
         apply_viewport_style(context)
 
 
+def _on_context_visibility(self, context):
+    from .mode_manager import is_sketchup_context
+    from .tools.edit_context import sync_visibility
+    if is_sketchup_context(context):
+        sync_visibility(context)
+        _on_style_changed(self, context)
+
+
 def _on_shadows_changed(self, context):
     from .theme_manager import apply_shadows_settings
 
@@ -164,7 +172,13 @@ class SKP_SceneProperties(PropertyGroup):
         name="Hide Rest of Model",
         description="Hide inactive objects while editing a Group or Component (SketchUp InactiveHidden)",
         default=False,
-        update=_on_style_changed,
+        update=_on_context_visibility,
+    )
+    hide_similar_components: BoolProperty(
+        name="Hide Similar Components",
+        description="Hide other instances sharing the active component mesh",
+        default=False,
+        update=_on_context_visibility,
     )
     fade_rest_of_model: FloatProperty(
         name="Fade Rest of Model",

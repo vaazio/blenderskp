@@ -175,7 +175,9 @@ def deactivate_sketchup_mode(context: bpy.types.Context):
     from .materials import set_monochrome_mode
     set_monochrome_mode(False)
 
+    from .tools.edit_context import release_window
     for win in wm.windows:
+        release_window(win)
         _leave_fullscreen(win)
 
     # Restore exact per-viewport shading/overlay/region state & scene light_direction
@@ -304,6 +306,8 @@ class SKP_OT_switch_to_blender_workspace(Operator):
         win = context.window
         ptr = win.as_pointer()
         target = _resolve_origin_workspace(wm, self.workspace_name or _origins.get(ptr, "Layout"))
+        from .tools.edit_context import release_window
+        release_window(win)
         _leave_fullscreen(win)
         if target is not None and win is not None:
             win.workspace = target

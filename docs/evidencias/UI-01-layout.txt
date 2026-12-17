@@ -1,0 +1,53 @@
+SketchUpStatusBar|QStatusBar|66,1611,2162,41
+Untitled 2*|SketchUpTabBarWidget|62,136,237,40
+Default Tray|CDockingTray|2240,177,495,1476
+|CDockingPanelContainer|2240,177,477,1856
+Hatch Patterns|CDockingPanel|2240,2000,477,32
+Instructor|CDockingPanel|2240,1360,477,632
+Scenes|CDockingPanel|2240,1326,477,32
+Shadows|CDockingPanel|2240,1292,477,32
+Tags|CDockingPanel|2240,1258,477,32
+Environments|CDockingPanel|2240,1225,477,32
+Styles|CDockingPanel|2240,1191,477,32
+Components|CDockingPanel|2240,1157,477,32
+Materials|CDockingPanel|2240,515,477,635
+Entity Info|CDockingPanel|2240,177,477,336
+Getting Started|NonCustomizableToolbar|62,91,1072,45
+Search SketchUp|QToolButton|76,93,40,40
+Select|QToolButton|123,93,55,40
+Eraser|QToolButton|186,93,40,40
+Lines|QToolButton|226,93,55,40
+Arcs|QToolButton|281,93,55,40
+Shapes|QToolButton|336,93,55,40
+Push/Pull|QToolButton|398,93,40,40
+Offset|QToolButton|438,93,40,40
+Move|QToolButton|478,93,40,40
+Rotate|QToolButton|518,93,40,40
+Scale|QToolButton|558,93,40,40
+Flip|QToolButton|598,93,40,40
+Tape Measure|QToolButton|646,93,40,40
+Paint Bucket|QToolButton|686,93,40,40
+Orbit|QToolButton|733,93,40,40
+Pan|QToolButton|773,93,40,40
+Zoom|QToolButton|813,93,40,40
+Zoom Extents|QToolButton|853,93,40,40
+3D Warehouse|QToolButton|901,93,40,40
+Extension Warehouse|QToolButton|941,93,40,40
+LayOut|QToolButton|981,93,40,40
+Comment|QToolButton|1028,93,40,40
+User Info|QToolButton|1076,93,55,40
+Trimble Connect|NonCustomizableToolbar|2638,91,97,45
+:/local_file|QSvgWidget|2652,93,40,40
+Collaboration Bar|QToolButton|2692,93,40,40
+AI Tools|NonCustomizableToolbar|2487,91,57,45
+SketchUp AI|QToolButton|2501,93,40,40
+File|QAction|70,62,33,27
+Edit|QAction|111,62,37,27
+View|QAction|156,62,43,27
+Camera|QAction|207,62,65,27
+Draw|QAction|280,62,47,27
+Tools|QAction|335,62,47,27
+Procedures|QAction|390,62,90,27
+Window|QAction|487,62,67,27
+Extensions|QAction|562,62,86,27
+Help|QAction|656,62,42,27

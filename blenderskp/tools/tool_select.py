@@ -21,6 +21,7 @@ from gpu_extras.batch import batch_for_shader
 from mathutils import Vector
 
 from .. import cursors, mode_manager
+from . import edit_context
 from ..vcb import OVERLAY_STATE
 from .cad_geometry import get_bridge_edge_layer, get_virtual_face, is_bridge_edge_bm, is_loose_mesh
 from .inference import _find_screen_snap, raycast_scene
@@ -798,7 +799,7 @@ def _click_loose_object(
 def _exit_edit():
     global _last_click
     _last_click = None
-    bpy.ops.object.mode_set(mode='OBJECT')
+    edit_context.leave(bpy.context)
     OVERLAY_STATE.clear_preview()
     return {'FINISHED'}
 
@@ -935,6 +936,30 @@ class SKP_OT_select_click(Operator):
         ):
             edge_target = True
 
+        # A ray can hit a nested mesh before its outer container.
+        picked = obj if hit else edge_hit.obj if edge_target else None
+        current = context.edit_object if context.mode == 'EDIT_MESH' else None
+        closed = edit_context.boundary(picked, current)
+        if closed is not None and (current is not None or closed != picked):
+            if not edit_context.can_open(context, closed):
+                return
+            repeated = is_repeat and previous[3] == closed.as_pointer() and previous[5] == 'CONTAINER'
+            if repeated and not (ctrl or shift):
+                edit_context.enter(context, closed)
+                return
+            if current is None:
+                if not ctrl and not shift:
+                    for selected in list(context.selected_objects):
+                        selected.select_set(False)
+                    clear_loose_subselection(context)
+                closed.select_set(_apply_modifier_state(closed.select_get(), True, ctrl, shift))
+                if closed.select_get():
+                    context.view_layer.objects.active = closed
+            else:
+                closed.select_set(True)
+            _last_click = (target, now, xy, closed.as_pointer(), 1, 'CONTAINER')
+            return
+
         # --- EDIT MODE ---
         if context.mode == 'EDIT_MESH':
             edit_obj = context.edit_object
@@ -994,14 +1019,11 @@ class SKP_OT_select_click(Operator):
 
         # Closed Group / Component in Object Mode
         if is_container or obj.type != 'MESH':
-            if click_count >= 2 and obj.type == 'MESH' and obj.is_editable and obj.data.is_editable:
+            if (click_count >= 2 and previous[3] == obj.as_pointer()
+                    and edit_context.can_open(context, obj)):
                 # 2x click enters Group/Component Edit Mode!
-                for o in list(context.selected_objects):
-                    o.select_set(False)
                 clear_loose_subselection(context)
-                obj.select_set(True)
-                context.view_layer.objects.active = obj
-                bpy.ops.object.mode_set(mode='EDIT')
+                edit_context.enter(context, obj)
                 bm = bmesh.from_edit_mesh(obj.data)
                 if fidx >= 0:
                     _apply_click_on_bmesh(bm, kind='FACE', index=fidx, click_count=1, ctrl=False, shift=False)
