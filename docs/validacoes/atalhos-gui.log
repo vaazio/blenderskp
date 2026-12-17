@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_shortcuts.py", line 132, in tick
+    next(steps)
+    ~~~~^^^^^^^
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_shortcuts.py", line 92, in gui
+    assert count_selected() == (8 if mode == 'EDIT' else 3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+VMA: UNFREED ALLOCATION; Offset: 38690816; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38674432; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38658048; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38641664; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38625280; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38608896; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38592512; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38576128; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38559744; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38543360; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38526976; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38510592; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38494208; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38477824; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+VMA: UNFREED ALLOCATION; Offset: 38449152; Size: 16384; UserData: (nil); Name: vma_empty; Type: IMAGE_OPTIMAL; Usage: 31
+Writing: /tmp/blender.crash.txt

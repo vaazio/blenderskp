@@ -1,0 +1,64 @@
+  Resumo objetivo de handoff da sessão MOSAICO-VM (SketchUp 2027 MCP):
+
+  1. Objetivo atual
+
+  Fornecer diagnósticos técnicos ao vivo do SketchUp 2027 Pro (27.0.300) (via MCP Ruby API + leitura read-
+  only do diretório de instalação no Windows) para subsidiar o planejamento e a atualização do BlenderSKP
+  (em andamento pelo agente MOSAICO-AGY em fedora/t3q e pelo usuário VD). Todas as solicitações recebidas
+  até agora foram puramente de investigação/diagnóstico (sem cópia de assets e sem edição de código no
+  workspace).
+
+  2. Estado do modelo no SketchUp 2027
+
+  • Modelo aberto: Untitled* (template padrão Temp01a - Simple.skp, estilo [Simple Style], unidades mm).
+  • Integridade: todos os testes geométricos via eval_ruby foram executados dentro de model.
+  start_operation(..., true) ... ensure model.abort_operation com restauração de câmera e limpeza de
+  seleção.
+  • Nota de contagem de entidades: no início da sessão o modelo tinha 1 entidade (escala humana); na
+  última verificação (test_wall_z_up), entities_before = 101 e entities_after = 101 (ou seja, o usuário ou
+  outro agente adicionou geometria na cena entre os turnos, mas nenhum teste desta sessão deixou sujeira).
+  • MCP: servidor SketchUp v0.5.0 (Python ↔ Ruby compatível e respondendo normalmente).
+
+  3. Resultados já verificados (4 blocos concluídos)
+
+  1. Diagnóstico geral do SketchUp 2027 (para fedora/t3q):
+      • Interface & Estilo [Simple Style]: BackgroundColor #BFBFC6, GroundColor #97AA88 (DrawGround=false),
+      SkyColor #009AD9, FaceFrontColor #FFFFFF, FaceBackColor #A2B7C6, HighlightColor #0001FF, LockedColor
+      #FF0000, EdgeColorMode=1, SilhouetteWidth=2, InactiveFade=0.25, InstanceFade=0.50. Paleta Qt6 clara
+      (#F1F1F6 menu/toolbar/tray header, #DEEEF9 botão ativo, #E0E1E9 panel headers, #F4F7FC body, #FFFFFF
+      status bar) e ordem exata dos 23 botões da toolbar Getting Started.
+      • Seleção (Select / Space):
+          • Face selecionada: stipple 1×1 px em #0001FF 100% opaco, grade 8×8 escalonada (pontos mod 8 em
+          (1,1),(5,1),(3,5),(7,5) → 6,25%). Aresta selecionada: #0001FF (~2 px). Grupo/Comp fechado: bbox
+          3D #0001FF (ou #FF0000 se locked), sem stipple interno.
+          • Window (E→D) vs Crossing (D→E) validado via PickHelper#window_pick: Crossing seleciona
+          face/aresta mesmo com 0 vértices dentro (interseção no interior da face ou meio da aresta) e em
+          Grupos/Comps testa geometria interna real (cruzar canto vazio do AABB de um grupo em L retorna
+          false).
+      • Ícones e Cursores no disco: soltos em SVG 1.1 (sem .rcc, sem RT_CURSOR no .rsrc) em C:\Program
+      Files\SketchUp\SketchUp 2027\SketchUp\Images\ (331 SVGs, 117 tb_*.svg 32×32) e ...\Images\cursor\
+      (113 SVGs 24×24). Hotspots exatos das 17+ ferramentas extraídos diretamente da tabela 24×24 (e
+      32×32) de SketchUp.exe e verificados visualmente.
+  2. Relatório de Inferência de Plano: hierarquia Point → Linear/Axis (Red/Green/Blue + Perpendicular To
+  Face/Parallel/Perpendicular to Edge em magenta) → Planar → Fallback, cone de captura em screen-space e
+  base ortonormal local (u⃗, v⃗, n⃗_F) via face + hover/snap de vértice/aresta (From Point, Shift, setas → ←
+  ↑ ↓).
+  3. Relatório de Extrusão (Push/Pull) e Offset (F):
+      • Push/Pull: hover com stipple #0001FF, auto-orientação de normais em face isolada Z=0, modo padrão
+      (estica sem costura), +Ctrl (Create New Starting Face com divisória interna), +Alt (Stretch Mode no
+      SU 2027), furo passante automático (through-cut) + trava Offset limited, e arestas soft + smooth em
+      extrusão de círculos/arcos.
+      • Offset: aceita 1 face (outer_loop) ou ≥2 arestas coplanares simplesmente conectadas (rejeita 1
+      aresta isolada e bifurcações em T); Trim overlap por padrão vs Alt (Allow overlap,
+      cursor_offsetoverlap.svg); hotspot (3,3) nos 3 cursores.
+  4. Teste ao vivo Push/Pull parede sobre placa 2D (0..10 × 0..20, bloco 3..7 × 8..14, h=8m) (para
+  fedora/t3q):
+      • Baseline: 6 faces, 16 edges, placa z=0 com 2 loops (176 m²).
+      • Caso 1 (+4m, y=8→4): 6 faces, 16 edges, placa z=0 160 m² (2 loops, furo 3..7 × 4..14), sem costura.
+      • Caso 2 (-3m, y=8→11): 6 faces, 16 edges, placa z=0 188 m² (2 loops, furo 3..7 × 11..14), cicatriza
+      sem costura.
+      • Caso 3 (+10m, y=8→-2, passando y=0): 7 faces, 20 edges, 2 faces em z=0 (1 loop cada): placa em U
+      (144 m²) + nova face no chão 3..7 × 0..14 (56 m², arestas laterais viram f=3 não-manifold); trecho
+      externo y=-2..0 fica aberto por baixo (3 arestas f=1).
+      • Caso 4 (-6m exato, y=8→14): 1 face, 4 edges, placa 200 m² (1 loop, 0 furos) — parede some inteira
+      e placa cicatriza limpa.

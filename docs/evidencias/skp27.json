@@ -1,0 +1,1269 @@
+{
+  "commands": [
+    {
+      "key": "3d text",
+      "skoreId": 21940,
+      "title": "3D Text",
+      "menu": "&3D Text"
+    },
+    {
+      "key": "align view",
+      "skoreId": 21035,
+      "title": "Align View",
+      "menu": "Align View"
+    },
+    {
+      "key": "ambient occlusion",
+      "skoreId": 10600,
+      "title": "Ambient Occlusion",
+      "menu": "&Ambient Occlusion"
+    },
+    {
+      "key": "area > selection",
+      "skoreId": 21233,
+      "title": "Area",
+      "menu": null
+    },
+    {
+      "key": "camera/field of view",
+      "skoreId": 21494,
+      "title": "Field of View",
+      "menu": "&Field of View"
+    },
+    {
+      "key": "camera/look around",
+      "skoreId": 10525,
+      "title": "Look Around",
+      "menu": "&Look Around"
+    },
+    {
+      "key": "camera/orbit",
+      "skoreId": 10508,
+      "title": "Orbit",
+      "menu": "&Orbit"
+    },
+    {
+      "key": "camera/pan",
+      "skoreId": 10523,
+      "title": "Pan",
+      "menu": "&Pan"
+    },
+    {
+      "key": "camera/parallel",
+      "skoreId": 10630,
+      "title": "Parallel Projection",
+      "menu": "P&arallel Projection"
+    },
+    {
+      "key": "camera/perspective",
+      "skoreId": 10519,
+      "title": "Perspective",
+      "menu": "P&erspective"
+    },
+    {
+      "key": "camera/position camera",
+      "skoreId": 21169,
+      "title": "Position Camera",
+      "menu": "Position Ca&mera"
+    },
+    {
+      "key": "camera/two-point perspective",
+      "skoreId": 10627,
+      "title": "Two-Point Perspective",
+      "menu": "&Two-Point Perspective"
+    },
+    {
+      "key": "camera/walk",
+      "skoreId": 10520,
+      "title": "Walk",
+      "menu": "&Walk"
+    },
+    {
+      "key": "camera/zoom",
+      "skoreId": 10509,
+      "title": "Zoom",
+      "menu": "&Zoom"
+    },
+    {
+      "key": "camera/zoom extents",
+      "skoreId": 10527,
+      "title": "Zoom Extents",
+      "menu": "Zoom &Extents"
+    },
+    {
+      "key": "camera/zoom window",
+      "skoreId": 10526,
+      "title": "Zoom Window",
+      "menu": "Zoom &Window"
+    },
+    {
+      "key": "check for update",
+      "skoreId": 21931,
+      "title": "Check for Update",
+      "menu": "Check for &Update"
+    },
+    {
+      "key": "color tags",
+      "skoreId": 21540,
+      "title": "Color By Tag",
+      "menu": null
+    },
+    {
+      "key": "create new model",
+      "skoreId": 35018,
+      "title": "Create New Model",
+      "menu": null
+    },
+    {
+      "key": "create scene",
+      "skoreId": 35027,
+      "title": "Create Scene",
+      "menu": null
+    },
+    {
+      "key": "deselect edges",
+      "skoreId": 30008,
+      "title": "Deselect Edges",
+      "menu": "Deselect Edges"
+    },
+    {
+      "key": "deselect faces",
+      "skoreId": 30009,
+      "title": "Deselect Faces",
+      "menu": "Deselect Faces"
+    },
+    {
+      "key": "diffusion",
+      "skoreId": 35029,
+      "title": "AI Render",
+      "menu": null
+    },
+    {
+      "key": "ai material",
+      "skoreId": 35032,
+      "title": "AI Material",
+      "menu": null
+    },
+    {
+      "key": "ai assistant",
+      "skoreId": 35030,
+      "title": "AI Assistant",
+      "menu": null
+    },
+    {
+      "key": "display crosshairs",
+      "skoreId": 21415,
+      "title": "View Crosshairs",
+      "menu": null
+    },
+    {
+      "key": "divide",
+      "skoreId": 21287,
+      "title": "Divide",
+      "menu": null
+    },
+    {
+      "key": "download",
+      "skoreId": 35024,
+      "title": "Download SKP",
+      "menu": null
+    },
+    {
+      "key": "edit/close group/component",
+      "skoreId": 21202,
+      "title": "Close Group/Component",
+      "menu": "Cl&ose Group/Component"
+    },
+    {
+      "key": "edit/copy",
+      "skoreId": 57634,
+      "title": "Copy",
+      "menu": "&Copy"
+    },
+    {
+      "key": "edit/cut",
+      "skoreId": 57635,
+      "title": "Cut",
+      "menu": "Cu&t"
+    },
+    {
+      "key": "edit/delete",
+      "skoreId": 21021,
+      "title": "Delete",
+      "menu": "&Delete"
+    },
+    {
+      "key": "edit/delete guides",
+      "skoreId": 21044,
+      "title": "Delete Guides",
+      "menu": "Delete &Guides"
+    },
+    {
+      "key": "edit/hide",
+      "skoreId": 21052,
+      "title": "Hide",
+      "menu": "&Hide"
+    },
+    {
+      "key": "edit/lock",
+      "skoreId": 30005,
+      "title": "Lock",
+      "menu": "&Lock"
+    },
+    {
+      "key": "edit/make component",
+      "skoreId": 21083,
+      "title": "Make Component",
+      "menu": "&Make Component..."
+    },
+    {
+      "key": "edit/make group",
+      "skoreId": 21182,
+      "title": "Make Group",
+      "menu": "Make &Group"
+    },
+    {
+      "key": "edit/paste",
+      "skoreId": 57637,
+      "title": "Paste",
+      "menu": "&Paste"
+    },
+    {
+      "key": "edit/paste in place",
+      "skoreId": 21939,
+      "title": "Paste in Place",
+      "menu": "P&aste In Place"
+    },
+    {
+      "key": "edit/redo",
+      "skoreId": 57644,
+      "title": "Redo",
+      "menu": "&Redo"
+    },
+    {
+      "key": "edit/select all",
+      "skoreId": 21101,
+      "title": "Select All",
+      "menu": "&Select All"
+    },
+    {
+      "key": "edit/select none",
+      "skoreId": 21102,
+      "title": "Select None",
+      "menu": "Select &None"
+    },
+    {
+      "key": "edit/undo",
+      "skoreId": 57643,
+      "title": "Undo",
+      "menu": "&Undo"
+    },
+    {
+      "key": "edit/unhide all",
+      "skoreId": 21053,
+      "title": "Unhide All",
+      "menu": "&All"
+    },
+    {
+      "key": "edit/unhide last",
+      "skoreId": 21099,
+      "title": "Unhide Last",
+      "menu": "&Last"
+    },
+    {
+      "key": "edit/unhide selected",
+      "skoreId": 21152,
+      "title": "Unhide Selected",
+      "menu": "&Selected"
+    },
+    {
+      "key": "edit/unlock all",
+      "skoreId": 21914,
+      "title": "Unlock All",
+      "menu": "&All"
+    },
+    {
+      "key": "edit/unlock selected",
+      "skoreId": 21915,
+      "title": "Unlock Selected",
+      "menu": "&Selected"
+    },
+    {
+      "key": "edit/weld edges",
+      "skoreId": 141,
+      "title": "Weld Edges",
+      "menu": "&Weld Edges"
+    },
+    {
+      "key": "enable grid snapping",
+      "skoreId": 24492,
+      "title": "Grid Snapping",
+      "menu": null
+    },
+    {
+      "key": "explode",
+      "skoreId": 21058,
+      "title": "Explode",
+      "menu": "Explode"
+    },
+    {
+      "key": "export 3ds",
+      "skoreId": 35011,
+      "title": "Export 3DS",
+      "menu": null
+    },
+    {
+      "key": "export dae",
+      "skoreId": 35012,
+      "title": "Export Collada",
+      "menu": null
+    },
+    {
+      "key": "export dwg (2d)",
+      "skoreId": 35007,
+      "title": "Export DWG (2D)",
+      "menu": null
+    },
+    {
+      "key": "export dwg (3d)",
+      "skoreId": 35008,
+      "title": "Export DWG (3D)",
+      "menu": null
+    },
+    {
+      "key": "export dxf (2d)",
+      "skoreId": 35009,
+      "title": "Export DXF (2D)",
+      "menu": null
+    },
+    {
+      "key": "export dxf (3d)",
+      "skoreId": 35010,
+      "title": "Export DXF (3D)",
+      "menu": null
+    },
+    {
+      "key": "export fbx",
+      "skoreId": 35013,
+      "title": "Export FBX",
+      "menu": null
+    },
+    {
+      "key": "export kmz",
+      "skoreId": 35014,
+      "title": "Export KMZ",
+      "menu": null
+    },
+    {
+      "key": "export obj",
+      "skoreId": 35015,
+      "title": "Export OBJ",
+      "menu": null
+    },
+    {
+      "key": "export png",
+      "skoreId": 35022,
+      "title": "Export Image",
+      "menu": null
+    },
+    {
+      "key": "export stl",
+      "skoreId": 35023,
+      "title": "Export STL",
+      "menu": null
+    },
+    {
+      "key": "export vrml",
+      "skoreId": 35016,
+      "title": "Export VRML",
+      "menu": null
+    },
+    {
+      "key": "export xsi",
+      "skoreId": 35017,
+      "title": "Export XSI",
+      "menu": null
+    },
+    {
+      "key": "extension manager",
+      "skoreId": 24257,
+      "title": "Extension Manager",
+      "menu": "Extension Manager"
+    },
+    {
+      "key": "extension warehouse",
+      "skoreId": 24211,
+      "title": "Extension Warehouse",
+      "menu": "Extension Warehouse"
+    },
+    {
+      "key": "flip along tool",
+      "skoreId": 21029,
+      "title": "Flip",
+      "menu": "Flip"
+    },
+    {
+      "key": "home tab",
+      "skoreId": 35026,
+      "title": "Home",
+      "menu": null
+    },
+    {
+      "key": "insert",
+      "skoreId": 35021,
+      "title": "Insert",
+      "menu": null
+    },
+    {
+      "key": "intersect faces with context",
+      "skoreId": 21526,
+      "title": "Intersect Faces with Context",
+      "menu": "With &Context"
+    },
+    {
+      "key": "intersect faces with model",
+      "skoreId": 21524,
+      "title": "Intersect Faces with Model",
+      "menu": "With &Model"
+    },
+    {
+      "key": "intersect faces with selection",
+      "skoreId": 21527,
+      "title": "Intersect Faces with Selection",
+      "menu": "With &Selection"
+    },
+    {
+      "key": "invert selection",
+      "skoreId": 24447,
+      "title": "Invert Selection",
+      "menu": "&Invert Selection"
+    },
+    {
+      "key": "launch 3dw",
+      "skoreId": 21988,
+      "title": "3D Warehouse",
+      "menu": "3D Warehouse..."
+    },
+    {
+      "key": "launch settings",
+      "skoreId": 35005,
+      "title": "Settings",
+      "menu": null
+    },
+    {
+      "key": "make unique texture",
+      "skoreId": 30011,
+      "title": "Make Unique Texture",
+      "menu": null
+    },
+    {
+      "key": "manage licensing",
+      "skoreId": 24465,
+      "title": "Manage Licensing",
+      "menu": "Manage Licensing"
+    },
+    {
+      "key": "move rotate grips",
+      "skoreId": 24199,
+      "title": "Move Rotation Grips",
+      "menu": null
+    },
+    {
+      "key": "new from template",
+      "skoreId": 24446,
+      "title": "New from Template",
+      "menu": "New From Template..."
+    },
+    {
+      "key": "next scene",
+      "skoreId": 30003,
+      "title": "Next Scene",
+      "menu": null
+    },
+    {
+      "key": "open",
+      "skoreId": 35020,
+      "title": "Open",
+      "menu": null
+    },
+    {
+      "key": "orient faces",
+      "skoreId": 21168,
+      "title": "Orient Faces",
+      "menu": null
+    },
+    {
+      "key": "play animation",
+      "skoreId": 30002,
+      "title": "Play Animation",
+      "menu": null
+    },
+    {
+      "key": "position texture",
+      "skoreId": 21515,
+      "title": "Position Texture",
+      "menu": null
+    },
+    {
+      "key": "predesign",
+      "skoreId": 24454,
+      "title": "PreDesign",
+      "menu": "Start Pre&Design..."
+    },
+    {
+      "key": "previous scene",
+      "skoreId": 30004,
+      "title": "Previous Scene",
+      "menu": null
+    },
+    {
+      "key": "print",
+      "skoreId": 35004,
+      "title": "Print",
+      "menu": null
+    },
+    {
+      "key": "project texture",
+      "skoreId": 30012,
+      "title": "Project Texture",
+      "menu": null
+    },
+    {
+      "key": "purge unused",
+      "skoreId": 21093,
+      "title": "Purge Unused",
+      "menu": "Purge Unused Assets"
+    },
+    {
+      "key": "reset shortcuts",
+      "skoreId": 35003,
+      "title": "Reset Shortcuts",
+      "menu": null
+    },
+    {
+      "key": "reset texture",
+      "skoreId": 21516,
+      "title": "Reset Texture",
+      "menu": null
+    },
+    {
+      "key": "reverse faces",
+      "skoreId": 21042,
+      "title": "Reverse Faces",
+      "menu": null
+    },
+    {
+      "key": "save as",
+      "skoreId": 35019,
+      "title": "Save As",
+      "menu": null
+    },
+    {
+      "key": "scenes",
+      "skoreId": 35028,
+      "title": "Scenes",
+      "menu": null
+    },
+    {
+      "key": "search",
+      "skoreId": 24488,
+      "title": "Search SketchUp",
+      "menu": null
+    },
+    {
+      "key": "set sun location",
+      "skoreId": 21402,
+      "title": "Set Sun Location",
+      "menu": null
+    },
+    {
+      "key": "show new tags",
+      "skoreId": 24210,
+      "title": "Show New Tags",
+      "menu": null
+    },
+    {
+      "key": "soften/smooth edges",
+      "skoreId": 21383,
+      "title": "Soften/Smooth Edges",
+      "menu": null
+    },
+    {
+      "key": "tools/2 point arc",
+      "skoreId": 21065,
+      "title": "2 Point Arc",
+      "menu": "&2 Point Arc"
+    },
+    {
+      "key": "tools/3 point arc",
+      "skoreId": 21071,
+      "title": "3 Point Arc",
+      "menu": "&3 Point Arc"
+    },
+    {
+      "key": "tools/arc",
+      "skoreId": 21069,
+      "title": "Arc",
+      "menu": "&Arc"
+    },
+    {
+      "key": "tools/axes",
+      "skoreId": 21126,
+      "title": "Axes",
+      "menu": "A&xes"
+    },
+    {
+      "key": "tools/circle",
+      "skoreId": 21096,
+      "title": "Circle",
+      "menu": "&Circle"
+    },
+    {
+      "key": "tools/comment",
+      "skoreId": 21184,
+      "title": "Add Comment",
+      "menu": "Comment"
+    },
+    {
+      "key": "tools/dimension",
+      "skoreId": 21410,
+      "title": "Dimensions",
+      "menu": "&Dimensions"
+    },
+    {
+      "key": "tools/erase",
+      "skoreId": 21019,
+      "title": "Eraser",
+      "menu": "&Eraser"
+    },
+    {
+      "key": "tools/follow me",
+      "skoreId": 21525,
+      "title": "Follow Me",
+      "menu": "&Follow Me"
+    },
+    {
+      "key": "tools/freehand",
+      "skoreId": 21031,
+      "title": "Freehand",
+      "menu": "&Freehand"
+    },
+    {
+      "key": "tools/intersect",
+      "skoreId": 24200,
+      "title": "Intersect",
+      "menu": "&Intersect"
+    },
+    {
+      "key": "tools/lasso",
+      "skoreId": 21027,
+      "title": "Lasso",
+      "menu": "Lasso"
+    },
+    {
+      "key": "tools/line",
+      "skoreId": 21020,
+      "title": "Line",
+      "menu": "&Line"
+    },
+    {
+      "key": "tools/move",
+      "skoreId": 21048,
+      "title": "Move",
+      "menu": "Mo&ve"
+    },
+    {
+      "key": "tools/offset",
+      "skoreId": 21100,
+      "title": "Offset",
+      "menu": "&Offset"
+    },
+    {
+      "key": "tools/outer shell",
+      "skoreId": 24198,
+      "title": "Outer Shell",
+      "menu": "Outer &Shell"
+    },
+    {
+      "key": "tools/paint bucket",
+      "skoreId": 21074,
+      "title": "Paint Bucket",
+      "menu": "Pa&int Bucket"
+    },
+    {
+      "key": "tools/pie",
+      "skoreId": 21070,
+      "title": "Pie Arc",
+      "menu": "&Pie"
+    },
+    {
+      "key": "tools/point light",
+      "skoreId": 21435,
+      "title": "Point Light",
+      "menu": "Point Light"
+    },
+    {
+      "key": "tools/polygon",
+      "skoreId": 21095,
+      "title": "Polygon",
+      "menu": "Poly&gon"
+    },
+    {
+      "key": "tools/protractor",
+      "skoreId": 21057,
+      "title": "Protractor",
+      "menu": "Pr&otractor"
+    },
+    {
+      "key": "tools/procedural copy along entire path",
+      "skoreId": 21192,
+      "title": "Procedural Copy Along Entire Path",
+      "menu": "&Entire Path"
+    },
+    {
+      "key": "tools/procedural copy along each segment",
+      "skoreId": 21191,
+      "title": "Procedural Copy Along Each Segment",
+      "menu": "Each &Segment"
+    },
+    {
+      "key": "tools/procedural copy along on corners",
+      "skoreId": 21190,
+      "title": "Procedural Copy Along On Corners",
+      "menu": "On &Corners"
+    },
+    {
+      "key": "tools/procedural follow me",
+      "skoreId": 21186,
+      "title": "Procedural Follow Me",
+      "menu": "&Follow Me"
+    },
+    {
+      "key": "tools/procedural solid intersect",
+      "skoreId": 21187,
+      "title": "Procedural Intersect",
+      "menu": "&Intersect"
+    },
+    {
+      "key": "tools/procedural solid union",
+      "skoreId": 21188,
+      "title": "Procedural Union",
+      "menu": "&Union"
+    },
+    {
+      "key": "tools/procedural solid subtract",
+      "skoreId": 21189,
+      "title": "Procedural Subtract",
+      "menu": "&Subtract"
+    },
+    {
+      "key": "tools/push/pull",
+      "skoreId": 21041,
+      "title": "Push/Pull",
+      "menu": "&Push/Pull"
+    },
+    {
+      "key": "tools/rectangle",
+      "skoreId": 21094,
+      "title": "Rectangle",
+      "menu": "&Rectangle"
+    },
+    {
+      "key": "tools/rotate",
+      "skoreId": 21129,
+      "title": "Rotate",
+      "menu": "Ro&tate"
+    },
+    {
+      "key": "tools/rotated rectangle",
+      "skoreId": 24223,
+      "title": "Rotated Rectangle",
+      "menu": "&Rotated Rectangle"
+    },
+    {
+      "key": "tools/sample material",
+      "skoreId": 21255,
+      "title": "Sample Material",
+      "menu": null
+    },
+    {
+      "key": "tools/scale",
+      "skoreId": 21236,
+      "title": "Scale",
+      "menu": "S&cale"
+    },
+    {
+      "key": "tools/section plane",
+      "skoreId": 21337,
+      "title": "Section Plane",
+      "menu": "Sectio&n Plane"
+    },
+    {
+      "key": "tools/select",
+      "skoreId": 21022,
+      "title": "Select",
+      "menu": "&Select"
+    },
+    {
+      "key": "tools/split",
+      "skoreId": 24204,
+      "title": "Split",
+      "menu": "S&plit"
+    },
+    {
+      "key": "tools/subtract",
+      "skoreId": 24202,
+      "title": "Subtract",
+      "menu": "&Subtract"
+    },
+    {
+      "key": "tools/spot light",
+      "skoreId": 21436,
+      "title": "Spot Light",
+      "menu": "Spot Light"
+    },
+    {
+      "key": "tools/tag",
+      "skoreId": 21028,
+      "title": "Tag",
+      "menu": "Tag"
+    },
+    {
+      "key": "tools/tape measure",
+      "skoreId": 21024,
+      "title": "Tape Measure",
+      "menu": "Tape &Measure"
+    },
+    {
+      "key": "tools/text",
+      "skoreId": 21405,
+      "title": "Text",
+      "menu": "&Text"
+    },
+    {
+      "key": "tools/trim",
+      "skoreId": 24203,
+      "title": "Trim",
+      "menu": "&Trim"
+    },
+    {
+      "key": "tools/union",
+      "skoreId": 24201,
+      "title": "Union",
+      "menu": "&Union"
+    },
+    {
+      "key": "use environment as skydome",
+      "skoreId": 21400,
+      "title": "Use Environment as Skydome",
+      "menu": null
+    },
+    {
+      "key": "use environment for reflections",
+      "skoreId": 21401,
+      "title": "Use Environment for Reflections",
+      "menu": null
+    },
+    {
+      "key": "view watermarks",
+      "skoreId": 10540,
+      "title": "View Watermarks",
+      "menu": null
+    },
+    {
+      "key": "view/axes",
+      "skoreId": 10522,
+      "title": "View Axes",
+      "menu": "&Axes"
+    },
+    {
+      "key": "view/back",
+      "skoreId": 10505,
+      "title": "Back View",
+      "menu": "&Back"
+    },
+    {
+      "key": "view/bottom",
+      "skoreId": 10506,
+      "title": "Bottom View",
+      "menu": "B&ottom"
+    },
+    {
+      "key": "view/comments",
+      "skoreId": 22001,
+      "title": "View Comments",
+      "menu": "Comments"
+    },
+    {
+      "key": "view/component edit/hide rest of model",
+      "skoreId": 21586,
+      "title": "Hide Rest of Model",
+      "menu": "Hide Rest Of Model"
+    },
+    {
+      "key": "view/component edit/hide similar components",
+      "skoreId": 21587,
+      "title": "Hide Similar Components",
+      "menu": "Hide Similar Components"
+    },
+    {
+      "key": "view/edge style/back edges",
+      "skoreId": 10619,
+      "title": "View Back Edges",
+      "menu": "&Back Edges"
+    },
+    {
+      "key": "view/edge style/dashes",
+      "skoreId": 10606,
+      "title": "View Dashes",
+      "menu": null
+    },
+    {
+      "key": "view/edge style/depth cue",
+      "skoreId": 10615,
+      "title": "Depth Cue",
+      "menu": "&Depth Cue"
+    },
+    {
+      "key": "view/edge style/edges",
+      "skoreId": 10614,
+      "title": "View Edges",
+      "menu": "&Edges"
+    },
+    {
+      "key": "view/edge style/endpoints",
+      "skoreId": 30006,
+      "title": "View Endpoints",
+      "menu": null
+    },
+    {
+      "key": "view/edge style/extension",
+      "skoreId": 21492,
+      "title": "View Extensions",
+      "menu": "E&xtension"
+    },
+    {
+      "key": "view/edge style/jitter",
+      "skoreId": 21493,
+      "title": "View Jitter",
+      "menu": null
+    },
+    {
+      "key": "view/edge style/profiles",
+      "skoreId": 21491,
+      "title": "View Profiles",
+      "menu": "&Profiles"
+    },
+    {
+      "key": "view/face style/hidden line",
+      "skoreId": 10511,
+      "title": "Hidden Line",
+      "menu": "&Hidden Line"
+    },
+    {
+      "key": "view/face style/monochrome",
+      "skoreId": 10593,
+      "title": "Monochrome",
+      "menu": "&Monochrome"
+    },
+    {
+      "key": "view/face style/shaded",
+      "skoreId": 10512,
+      "title": "Shaded",
+      "menu": "&Shaded"
+    },
+    {
+      "key": "view/face style/shaded with photoreal materials",
+      "skoreId": 10541,
+      "title": "Photoreal Materials",
+      "menu": "&Photoreal Materials"
+    },
+    {
+      "key": "view/face style/shaded with textures",
+      "skoreId": 10539,
+      "title": "Shaded with Textures",
+      "menu": "Shaded With &Textures"
+    },
+    {
+      "key": "view/face style/wireframe",
+      "skoreId": 10510,
+      "title": "Wireframe",
+      "menu": "&Wireframe"
+    },
+    {
+      "key": "view/face style/x-ray",
+      "skoreId": 10513,
+      "title": "X-ray",
+      "menu": "&X-ray"
+    },
+    {
+      "key": "view/fog",
+      "skoreId": 10618,
+      "title": "View Fog",
+      "menu": "&Fog"
+    },
+    {
+      "key": "view/front",
+      "skoreId": 10502,
+      "title": "Front View",
+      "menu": "&Front"
+    },
+    {
+      "key": "view/grid",
+      "skoreId": 24491,
+      "title": "View Grid",
+      "menu": null
+    },
+    {
+      "key": "view/guides",
+      "skoreId": 21980,
+      "title": "View Guides",
+      "menu": "&Guides"
+    },
+    {
+      "key": "view/hidden geometry",
+      "skoreId": 21155,
+      "title": "View Hidden Geometry",
+      "menu": "&Hidden Geometry"
+    },
+    {
+      "key": "view/hidden objects",
+      "skoreId": 21153,
+      "title": "View Hidden Objects",
+      "menu": "Hidden Objects"
+    },
+    {
+      "key": "view/iso",
+      "skoreId": 10507,
+      "title": "Isometric View",
+      "menu": "&Iso"
+    },
+    {
+      "key": "view/left",
+      "skoreId": 10504,
+      "title": "Left View",
+      "menu": "&Left"
+    },
+    {
+      "key": "view/rendering/edge/all same",
+      "skoreId": 21875,
+      "title": "Color Edges all the Same",
+      "menu": null
+    },
+    {
+      "key": "view/rendering/edge/by axis",
+      "skoreId": 21879,
+      "title": "Color Edges by Axis",
+      "menu": null
+    },
+    {
+      "key": "view/rendering/edge/by material",
+      "skoreId": 21877,
+      "title": "Color Edges by Material",
+      "menu": null
+    },
+    {
+      "key": "view/rendering/ground",
+      "skoreId": 24463,
+      "title": "View Ground",
+      "menu": null
+    },
+    {
+      "key": "view/rendering/sky",
+      "skoreId": 24462,
+      "title": "View Sky",
+      "menu": null
+    },
+    {
+      "key": "view/rendering/transparent materials",
+      "skoreId": 24460,
+      "title": "Toggle Transparency",
+      "menu": null
+    },
+    {
+      "key": "view/rendering/use sun for shading",
+      "skoreId": 24461,
+      "title": "Use Sun for Shading",
+      "menu": null
+    },
+    {
+      "key": "view/right",
+      "skoreId": 10503,
+      "title": "Right View",
+      "menu": "&Right"
+    },
+    {
+      "key": "view/section cuts",
+      "skoreId": 21348,
+      "title": "View Section Cuts",
+      "menu": "Section &Cuts"
+    },
+    {
+      "key": "view/section fill",
+      "skoreId": 30007,
+      "title": "View Section Fill",
+      "menu": "Section Fill"
+    },
+    {
+      "key": "view/section planes",
+      "skoreId": 21347,
+      "title": "View Section Planes",
+      "menu": "Section &Planes"
+    },
+    {
+      "key": "view/shadows",
+      "skoreId": 10545,
+      "title": "View Shadows",
+      "menu": "Sha&dows"
+    },
+    {
+      "key": "view/top",
+      "skoreId": 10501,
+      "title": "Top View",
+      "menu": "&Top"
+    },
+    {
+      "key": "welcome to sketchup",
+      "skoreId": 24182,
+      "title": "Welcome to SketchUp",
+      "menu": "&Welcome to SketchUp..."
+    },
+    {
+      "key": "zoom next",
+      "skoreId": 10629,
+      "title": "Camera Next",
+      "menu": "Ne&xt"
+    },
+    {
+      "key": "zoom previous",
+      "skoreId": 10529,
+      "title": "Camera Previous",
+      "menu": "P&revious"
+    },
+    {
+      "key": "zoom selection",
+      "skoreId": 21469,
+      "title": "Zoom Selection",
+      "menu": null
+    },
+    {
+      "key": "view preferences",
+      "skoreId": 10521,
+      "title": "View Preferences",
+      "menu": null
+    },
+    {
+      "key": "workspace preferences",
+      "skoreId": 40000,
+      "title": "Open Workspace Settings",
+      "menu": null
+    },
+    {
+      "key": "shortcuts preferences",
+      "skoreId": 40002,
+      "title": "Open Shortcuts Settings",
+      "menu": null
+    },
+    {
+      "key": "accessibility preferences",
+      "skoreId": 40003,
+      "title": "Open Accessibility Settings",
+      "menu": null
+    },
+    {
+      "key": "optimize memory",
+      "skoreId": 35031,
+      "title": "Optimize Memory Usage",
+      "menu": null
+    },
+    {
+      "key": "analysis hub",
+      "skoreId": 40004,
+      "title": "Analysis Hub",
+      "menu": null
+    },
+    {
+      "key": "file/close",
+      "skoreId": 40006,
+      "title": "Close Model",
+      "menu": "&Close"
+    },
+    {
+      "key": "file/close all",
+      "skoreId": 40007,
+      "title": "Close All",
+      "menu": "Close &All"
+    },
+    {
+      "key": "workspace editor",
+      "skoreId": 40008,
+      "title": "Configure Workspace",
+      "menu": "Configure Workspace"
+    },
+    {
+      "key": "make hatch unique",
+      "skoreId": 40009,
+      "title": "Make Hatch Unique",
+      "menu": "Make Hatch Unique"
+    }
+  ],
+  "help": [
+    "10508",
+    "10509",
+    "10520",
+    "10523",
+    "10525",
+    "10526",
+    "10631",
+    "21019",
+    "21020",
+    "21022",
+    "21024",
+    "21027",
+    "21028",
+    "21029",
+    "21031",
+    "21041",
+    "21048",
+    "21057",
+    "21065",
+    "21069",
+    "21070",
+    "21071",
+    "21074",
+    "21075",
+    "21094",
+    "21095",
+    "21096",
+    "21100",
+    "21126",
+    "21129",
+    "21162",
+    "21169",
+    "21184",
+    "21186",
+    "21187",
+    "21188",
+    "21189",
+    "21190",
+    "21191",
+    "21192",
+    "21236",
+    "21337",
+    "21405",
+    "21410",
+    "21494",
+    "21515",
+    "21525",
+    "21940",
+    "23006",
+    "24198",
+    "24200",
+    "24201",
+    "24202",
+    "24203",
+    "24204",
+    "24223",
+    "900"
+  ]
+}

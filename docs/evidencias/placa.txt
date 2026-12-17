@@ -1,0 +1,59 @@
+  abort_operation; cena preservada intacta: entities_before = 101, entities_after = 101).
+
+  │ Nota sobre o baseline: testado tanto com a placa base orientada com normal [0, 0, +1] (caso em que a
+  │ face frontal da parede em y=8 nasce com normal exata [0, -1, 0], como descrito) quanto com o padrão
+  │ inicial do chão [0, 0, -1] (onde a parede puxada para cima nasce com normais invertidas [0, +1, 0] na
+  │ frente). A topologia dos 4 casos abaixo é 100% idêntica nos dois casos — muda apenas o sinal da normal
+  │ herdada em z=0.
+  ──────
+  Baseline (placa 0..10 × 0..20 em z=0 + retângulo 3..7 × 8..14 puxado +8m)
+
+  • Total: 6 faces, 16 arestas (5 faces da parede sem fundo + 1 placa base em z=0).
+  • Placa base (z=0): 1 face (176 m²), 2 loops (outer: 0..10 × 0..20; inner furo: 3..7 × 8..14), normal [0,
+  0, +1] (ou [0, 0, -1] sem reverse!).
+  • Arestas em z=0: 8 (4 externas com f=1, 4 do furo com f=2).
+  ──────
+  1) Puxar para FRENTE +4m (y=8 → y=4, ainda dentro da placa 0..20)
+
+  • Total: 6 faces, 16 arestas
+  • Faces em z=0: 1 face (160 m²), normal preservada ([0, 0, +1]), 2 loops:
+      • outer: 0..10 × 0..20
+      • inner (furo): 3..7 × 4..14
+  • Face nova / costura no chão?: Não. O furo na placa base apenas se desloca/expande de y=8 para y=4, sem
+  deixar aresta residual em y=8 e sem fechar o fundo da parede (z0_edges = 8).
+  ──────
+  2) Empurrar para TRÁS -3m (y=8 → y=11, encurtando a parede)
+
+  • Total: 6 faces, 16 arestas
+  • Faces em z=0: 1 face (188 m²), normal preservada ([0, 0, +1]), 2 loops:
+      • outer: 0..10 × 0..20
+      • inner (furo): 3..7 × 11..14
+  • Face nova / costura no chão?: Não. A placa base cicatriza perfeitamente a faixa liberada y=8..11, sem
+  face nova nem costura residual em y=8 (z0_edges = 8).
+  ──────
+  3) Puxar para FRENTE +10m (y=8 → y=-2, ultrapassando a borda y=0 da placa base)
+
+  • Total: 7 faces, 20 arestas (+1 face e +4 arestas)
+  • Faces em z=0: 2 faces, ambas com a mesma normal da placa base ([0, 0, +1]) e 1 loop cada (0 inner
+  loops):
+      1. Placa base em U (144 m², 1 loop de 8 vértices): (0,0)→(3,0)→(3,14)→(7,14)→(7,0)→(10,0)→(10,
+      20)→(0,20) — o antigo furo interno foi fundido à borda externa em y=0.
+      2. Face nova no chão sob a parte interna da parede (56 m², 1 loop retangular): X: 3..7, Y: 0..14.
+  • Face nova / costura no chão?: Sim!
+      • A borda y=0 é quebrada em 3 segmentos (0..3, 3..7, 7..10); o segmento (3,0)–(7,0) fecha o
+      retângulo 3..7 × 0..14 criando essa nova face de fundo de 56 m² (e as 3 arestas (3,0)–(3,14), (3,
+      14)–(7,14) e (7,14)–(7,0) viram não-manifold com 3 faces conectadas: placa em U + face nova de fundo +
+      parede vertical).
+      • Já no trecho que ultrapassou para fora da placa (Y: -2..0), não é criada face de fundo em z=0: o
+      balanço fica aberto por baixo, com 3 arestas inferiores abertas (f=1) em (3,0)–(3,-2), (3,-2)–(7,-2)
+      e (7,-2)–(7,0) (z0_edges = 12).
+
+  ──────
+  4) Empurrar para TRÁS -6m exato (y=8 → y=14, encostando na face traseira da parede)
+
+  • Total: 1 face, 4 arestas
+  • Faces em z=0: 1 face (200 m²), normal preservada ([0, 0, +1]), 1 loop (outer: 0..10 × 0..20, 0 inner
+  loops).
+  • A parede some inteira e a placa base cicatriza sem furo?: Sim, 100%! Todas as 5 faces e 12 arestas da
+  parede são removidas, zero face nova ou costura residual no chão, e a placa base retorna a um retângulo
+  limpo 10×20m com 4 arestas.

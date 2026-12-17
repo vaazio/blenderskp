@@ -1,0 +1,15 @@
+BLENDER 5.3.0
+FAIL exit prefs ((0.14901961386203766, 0.2705882489681244, 0.4117647409439087), (1.0, 0.6000000238418579, 0.0), (1.0, 0.6392157077789307, 0.0, 0.20000001788139343), False, [('3D View', 'skp.context_menu', 'RIGHTMOUSE', 'PRESS', 0, 0, 0, True), ('3D View', 'skp.select_click', 'LEFTMOUSE', 'PRESS', -1, -1, -1, True), expected ((0.14901961386203766, 0.2705882489681244, 0.4117647409439087), (1.0, 0.6000000238418579, 0.0), (1.0, 0.6392157077789307, 0.0, 0.20000001788139343), False, [('3D View', 'view3d.view_all', 'F8', 'PRESS', 0, 1, 0, True), ('Asset Browser Main', 'poselib.apply_pose_asset', 'LEFTMOUSE', 'DOUBLE_CLICK', 0
+CYCLE 1 issues ['exit prefs']
+FAIL exit prefs ((0.14901961386203766, 0.2705882489681244, 0.4117647409439087), (1.0, 0.6000000238418579, 0.0), (1.0, 0.6392157077789307, 0.0, 0.20000001788139343), False, [('3D View', 'skp.context_menu', 'RIGHTMOUSE', 'PRESS', 0, 0, 0, True), ('3D View', 'skp.select_click', 'LEFTMOUSE', 'PRESS', -1, -1, -1, True), expected ((0.14901961386203766, 0.2705882489681244, 0.4117647409439087), (1.0, 0.6000000238418579, 0.0), (1.0, 0.6392157077789307, 0.0, 0.20000001788139343), False, [('3D View', 'view3d.view_all', 'F8', 'PRESS', 0, 1, 0, True), ('Asset Browser Main', 'poselib.apply_pose_asset', 'LEFTMOUSE', 'DOUBLE_CLICK', 0
+CYCLE 2 issues ['exit prefs', 'exit prefs']
+Traceback (most recent call last):
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_inf_isolation.py", line 150, in tick
+    return next(steps)
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_inf_isolation.py", line 85, in run
+    assert not issues,issues
+           ^^^^^^^^^^
+AssertionError: ['exit prefs', 'exit prefs']
+00:05.656  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

@@ -1,0 +1,14 @@
+--- Test H1, H4, H5 (Inner rect -> Hole -> Push/Pull hollow solid + 3D stretch) ---
+  [PASS] H1, H4, H5, GPU hiding, Select, Paint Bucket & 3D Stretch verified!
+--- Test H2 (3 holes: 2 rectangles + 1 24-seg circle on same 6x6m face) ---
+  [PASS] H2 (3 holes + 24-seg circle + Circle Center snap + 3-hole Push/Pull) verified!
+--- Test H3 (2x2m island inside 4x4m hole inside 6x6m frame) ---
+  [PASS] H3 (island inside hole, concave overlap safety) verified!
+--- Test Auto-Heal (erasing hole restores 1 clean BMFace / 4 verts) + Eraser bridge ignore ---
+  [PASS] Auto-Heal & Eraser bridge immunity verified!
+--- Test Offset rim (hidden miter bridges + 1-shot Push/Pull wall extrusion) ---
+  [PASS] Offset hidden miter seams & 1-shot wall rim extrusion verified!
+PASS: ALL SKETCHUP 2021 VIRTUAL FACE & HIDDEN BRIDGE TESTS (H1-H5 + AUTO-HEAL)
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

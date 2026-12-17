@@ -1,0 +1,37 @@
+  Revisão read-only de docs/PLANO_DIRETOR.md, docs/ARQUITETURA.md, docs/CRONOGRAMA.md,
+  docs/DEPENDENCIAS.md e docs/especificacoes/INF-01.md contra o código atual (sem edições nem mensagens):
+
+  1. INF-01 confirmado no código: em blenderskp/tools/tool_select.py:211, set_all_loose_subselection
+  ignora o.type != 'MESH', excluindo Camera e Light na cena de fábrica; por isso
+  tests/test_shortcuts.py:92 falha tanto na linha 92 (Ctrl+Shift+I) quanto falhará na 97 (Ctrl+A).
+  2. Risco 1 — Multi-janela (INF-05 / LUZ): blenderskp/theme_manager.py só altera scene.eevee.use_shadows,
+  use_fast_gi, SKP_ShadowWorld e SKP_Sun quando len(wm.windows) == 1; com 2 janelas abertas, sombras/EEVEE
+  dessincronizam.
+  3. Risco 2 — Sub-seleção solta no Object Mode (MOV-04 / ROT / SCL): blenderskp/tools/tool_select.py e
+  SKP_OT_delete_selected já operam por face/aresta solta preservando flags após bm.from_mesh(me), mas
+  blenderskp/tools/tool_move_rot_scale.py e blenderskp/tools/tool_scale.py ainda tratam Object Mode como
+  objeto inteiro.
+  4. Risco 3 — Topologia W3 e Undo em prévia (PPL-08 / UND-03..05): fechar o fundo de 56 m² em W3 cria 3
+  arestas non-manifold (3 faces incidentes) que quebram invariantes de recalc_face_normals/Push/Pull; em
+  blenderskp/tools/tool_pushpull.py, troca abrupta de workspace durante arrasto precisa garantir
+  _cancel_active_drag para não vazar _orig_bm.
+  5. Dependência faltante 1 (FAC -> MOV): mover face/aresta de uma Virtual Face com furo precisa
+  recalcular/preservar skp_bridge_edge, hoje ausente no grafo entre FAC e MOV.
+  6. Dependência super-restritiva 2 (PPL -> OFF e TAG -> MAT): OFF depende de FAC, CUR e SEL (não do PPL
+  inteiro), e MAT/STY/LUZ já funcionam independentes de TAG — liberar essas arestas reduz o caminho
+  crítico sem risco.
+  7. Esforço (A13 — 1.617 h superestimado na base pronta): INF, UI, HUD, NAV, FAC, SNP, SEL, LIN, PPL, MAT,
+  STY e LUZ já têm 70–90% implementado e 22 suítes verdes no Blender 5.3; aplicar fator 0.35–0.5× nessas
+  peças (auditoria + delta em vez de reescrita) corta ~350–450 h reais.
+  8. Esforço (A13 — subestimado nas fronteiras difíceis): INT (Intersect Faces 3D arbitrário), SOL
+  (booleanas preservando skp_bridge_edge/materiais) e IO53–IO56 (DWG/DXF sem parser nativo confiável no
+  Blender) têm risco de exceder 8 h por peça e devem exigir spike de viabilidade antes de travar prazo.
+  9. Reaproveitamento prioritário (A12 — manter núcleo): reutilizar direto
+  blenderskp/tools/cad_geometry.py (Virtual Faces, _union_polygons_2d, _subtract_polygon_2d,
+  auto_heal_bridge_edges), blenderskp/tools/inference.py (corredor 2D + InferenceMemory),
+  blenderskp/vcb.py (stipple #0001FF, silhuetas dinâmicas), blenderskp/materials.py (.skm + SKP_TwoSided)
+  e blenderskp/theme_manager.py (SKP_ShadowWorld).
+  10. Refatorar pontualmente (não reaproveitar a lógica atual): substituir a prévia por escala radial em
+  blenderskp/tools/tool_offset.py por offset perpendicular 2D com Trim/Allow Overlap, adaptar
+  blenderskp/tools/tool_move_rot_scale.py à sub-seleção solta/autofold e fechar a decisão de contrato de
+  INF-01 antes de mexer em SEL-08.

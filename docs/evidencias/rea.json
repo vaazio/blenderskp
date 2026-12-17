@@ -1,0 +1,120 @@
+{
+  "evidence_id": "ev_f9c1c8889f7cb35a2d70902647b943ba781b2e519ed573ec77354211384ed4ad",
+  "evidence_format": 2,
+  "subject": {
+    "identity": {
+      "kind": "directory",
+      "algorithm": "rea-directory-tree",
+      "version": 1,
+      "sha256": "4743348aaa1d24f3d195ea566856497a393e141696b6324216e4a9e5cca2761e"
+    },
+    "name": "tool",
+    "local_path": "C:\\Program Files\\SketchUp\\SketchUp 2027\\SketchUp\\Resources\\en-US\\helpcontent\\tool"
+  },
+  "provider": {
+    "id": "rea-analysis-view",
+    "name": "REA analysis view projection",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis-view",
+  "operation": "inspect_analysis_view",
+  "parameters": {
+    "parent_evidence_id": "ev_165dcec86ca8572219cb124774e88b155233022b3c2c33282d1cc43ac97d5ef6",
+    "view": {
+      "kind": "summary"
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "kind": "summary",
+    "view": {
+      "kind": "summary"
+    },
+    "parent_evidence_id": "ev_165dcec86ca8572219cb124774e88b155233022b3c2c33282d1cc43ac97d5ef6",
+    "parent_digest": "165dcec86ca8572219cb124774e88b155233022b3c2c33282d1cc43ac97d5ef6",
+    "view_digest": "43e1a243e5adb9c933a06be4a0637da5d5ceb24b73394955d4ab8ef39976c59e",
+    "artifact": {
+      "path": "C:\\Program Files\\SketchUp\\SketchUp 2027\\SketchUp\\Resources\\en-US\\helpcontent\\tool",
+      "sha256": "4743348aaa1d24f3d195ea566856497a393e141696b6324216e4a9e5cca2761e"
+    },
+    "coverage": {
+      "status": "complete-within-view",
+      "examined": 699,
+      "total": 699,
+      "next_offset": null,
+      "exhausted": true
+    },
+    "limitations": [
+      "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics."
+    ],
+    "unknowns": [
+      "Inventory does not establish application runtime behavior or complete format-specific analysis."
+    ],
+    "parent_operation": "inspect_artifact",
+    "summary": {
+      "source_coverage": {
+        "scope": "container-entries",
+        "status": "complete"
+      },
+      "manifest": {
+        "manifest_id": "agm_131b036ff5e7c57fe1742b4497caddff9016282a25de72d4f828131ae10f67aa",
+        "root_artifact_id": "art_a971ec148073fc0e2eba8edda75935497d0da9a3602db5e790a4c772473571a9",
+        "root_sha256": "4743348aaa1d24f3d195ea566856497a393e141696b6324216e4a9e5cca2761e",
+        "root_format": "directory",
+        "graph_sha256": "1e3731a554476ed0333cb13af8726e0145f6edd3316267aa054b85e0d351753c",
+        "node_count": 232,
+        "occurrence_count": 234,
+        "edge_count": 233
+      },
+      "available_counts": {
+        "nodes": 232,
+        "occurrences": 234,
+        "edges": 233,
+        "integrity_contradictions": 0
+      },
+      "observed_entry_kind_counts": {
+        "file": 120,
+        "directory": 114,
+        "symlink": 0,
+        "slice": 0
+      },
+      "source_complete": true,
+      "inventory_evidence_ids": [
+        "ev_3cb57f438600b0bb4b307087186c15ac3898c57e6da228678b1ad6e47341319d"
+      ],
+      "inspection": {
+        "coverage": {
+          "status": "complete-within-substeps",
+          "substeps_completed": 1,
+          "observations_retained": 1,
+          "observations_omitted": 0,
+          "hypotheses_retained": 0,
+          "hypotheses_omitted": 0,
+          "unexplored_branches_retained": 0,
+          "unexplored_branches_omitted": 0,
+          "next_probes_retained": 0,
+          "next_probes_omitted": 0
+        },
+        "unexplored_branches": []
+      },
+      "limitation_count": 1
+    }
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "C:\\Program Files\\SketchUp\\SketchUp 2027\\SketchUp\\Resources\\en-US\\helpcontent\\tool"
+    }
+  ],
+  "evidence_links": [
+    "ev_165dcec86ca8572219cb124774e88b155233022b3c2c33282d1cc43ac97d5ef6"
+  ]
+}

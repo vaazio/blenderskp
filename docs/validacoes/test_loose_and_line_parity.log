@@ -1,0 +1,12 @@
+=== Running SketchUp 2021 Loose Geometry & Line Parity Suite ===
+  [PASS] S1-S4: Loose islands create/stick/merge/split cleanly
+Info: Marked 'Group_SketchUp_Model' as Group
+Info: Exploded 'Group_SketchUp_Model' into loose editable geometry
+  [PASS] S5-S6: Closed Group isolation, OBB vs LOOSE AABB, Explode
+  [PASS] L1a/L1b/L1c: Horizontal, 45° 3D, and non-coplanar diagonal (2 triangles)
+  [PASS] L3a/L3b/L3c: Collinear preservation, T-branch Auto-Heal, overlap split
+  [PASS] L4 + Divide Edge + VCB [x,y,z] / <x,y,z>
+ALL 5/5 LOOSE & LINE PARITY TESTS PASSED!
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

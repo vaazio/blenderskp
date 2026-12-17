@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlenderSKP · Cronograma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172b3b;font:15px/1.5 system-ui}main,header>div{max-width:1240px;margin:auto;padding:24px}header{background:#122838;color:white}header small{color:#78ddcc;font-weight:700;letter-spacing:.16em}h1{margin:9px 0 3px;font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}h2{font-size:19px;margin:0 0 14px}p{margin:6px 0 16px}button,select,input{font:inherit;color:inherit;border:1px solid #bdcbd3;background:white;padding:9px 12px;border-radius:6px;cursor:pointer}button:hover,button[aria-pressed=true]{color:#055e58;background:#e1f5f1}header button{background:#74dfc8;color:#10332e;border:0;font-weight:650}#timeline,section{background:white;border:1px solid #dae1e6;border-radius:10px;padding:18px;margin-bottom:20px}.stage{display:grid;grid-template-columns:235px 1fr 70px 90px;align-items:center;text-align:left;gap:12px;width:100%;border:0;padding:4px 7px;font-size:14px}.stage span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}.rail{background:repeating-linear-gradient(90deg,#eff2f4 0 calc(10% - 1px),white calc(10% - 1px) 10%);height:13px;border-radius:2px}.rail i{display:block;height:100%;background:#137d78;border-radius:3px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}input{flex:1;min-width:150px;cursor:text}#count{color:#486270;font-size:14px}summary{display:grid;grid-template-columns:86px 1fr 130px 55px 120px;align-items:center;gap:8px;cursor:pointer;padding:12px 6px;border-top:1px solid #dde5e9}summary:hover,details[open]{background:#f1f8f8}summary b{font:600 13px monospace;color:#086c67}summary span:nth-child(n+3){font-size:13px}article{padding:0 14px 16px 100px}article button{font:13px monospace;padding:4px 7px;margin:2px}a{color:#076961}footer{padding-bottom:32px}#goal{color:#03665f;font-weight:550} @media(max-width:760px){main,header>div{padding:12px}section,#timeline{padding:10px}.stage{grid-template-columns:1fr 50px 62px;gap:3px;font-size:12px}.rail{display:none}summary{grid-template-columns:75px 1fr 45px;font-size:14px}summary span:nth-child(3){grid-column:2}summary span:last-child{grid-column:2}article{padding:6px 10px}input,select{max-width:100%}}
+</style>
+<header><div><small>BLENDERSKP &nbsp; / &nbsp; PLANO DIRETOR</small><h1>Cronograma de desenvolvimento</h1><p id="totals"></p><button id="next"></button></div></header>
+<main><div id="timeline"><h2>Sequência por etapa</h2><p>Selecione uma etapa para consultar as peças e o marco de saída. Semanas relativas a 40 horas de esforço agregado.</p><div id="bars"></div></div>
+<section id="list"><h2 id="goal">Todas as etapas</h2><div class="filters"><input type="search" id="query" aria-label="Buscar tarefa" placeholder="Buscar ID, comando ou comportamento"><select id="owner" aria-label="Responsável"><option value="">Todos os agentes</option></select><select id="state" aria-label="Situação"><option value="">Todos os estados</option><option>Elegíveis</option></select><button id="reset">Limpar filtros</button></div><p id="count" aria-live="polite"></p><div id="rows"></div></section>
+<footer><a href="PLANO_DIRETOR.md">Plano diretor</a> · <a href="INVENTARIO.md">Inventário</a> · <a href="MATRIZ_PARIDADE.md">Paridade</a> · <a href="especificacoes/INF-01.md">Primeira especificação</a></footer></main>
+<script>
+const {etapas,grupos,tarefas,ready}=__PLAN__;
+const $=id=>document.getElementById(id),node=(tag,parent,txt)=>{const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e};
+const sum=arr=>arr.reduce((n,t)=>n+t.horas,0), total=sum(tarefas), norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const groups=new Map(grupos.map(g=>[g.id,g])), group=t=>groups.get(t.id.split('-')[0]);
+let stage=-1,start=0;
+$('totals').textContent=etapas.length+' etapas  ·  '+grupos.length+' grupos  ·  '+tarefas.length+' tarefas  ·  '+total.toLocaleString('pt-BR')+' h estimadas';
+$('next').textContent=ready.length?'Próxima peça  →  '+ready[0]:'Sem tarefas elegíveis';
+$('next').disabled=!ready.length;$('next').onclick=()=>go(ready[0]);
+for(const [id,field] of [['owner','responsavel'],['state','estado']])for(const v of new Set(tarefas.map(t=>t[field])))node('option',$(id),v);
+etapas.forEach((s,i)=>{
+const h=sum(tarefas.filter(t=>t.etapa===i)), b=node('button',$('bars'),'');b.className='stage';
+node('span',b,String(i).padStart(2,'0')+'  '+s.nome);
+const rail=node('span',b,'');rail.className='rail';const bar=node('i',rail,'');bar.style.width=100*h/total+'%';bar.style.marginLeft=100*start/total+'%';
+node('span',b,h+' h');node('span',b,'S '+(1+Math.floor(start/40))+'–'+Math.ceil((start+h)/40));start+=h;
+b.onclick=()=>{clearFilters();stage=i;render();$('list').scrollIntoView()};
+});
+function clearFilters(){stage=-1;for(const id of ['query','owner','state'])$(id).value=''}
+function go(id){clearFilters();$('query').value=id;render();const el=$(id);el.open=true;el.scrollIntoView({block:'center'})}
+function render(){
+Array.from($('bars').children).forEach((b,i)=>b.setAttribute('aria-pressed',stage===i));
+$('goal').textContent=stage<0?'Todas as etapas':etapas[stage].marco;
+const q=norm($('query').value.trim()),r=$('owner').value,st=$('state').value;
+const ts=tarefas.filter(t=>(stage<0||t.etapa===stage)&&(!r||t.responsavel===r)&&(!st||(st==='Elegíveis'?ready.includes(t.id):st===t.estado))&&norm([t.id,t.tarefa,t.aceite,group(t).nome,...group(t).comandos].join(' ')).includes(q));
+$('count').textContent=ts.length+' tarefas · '+sum(ts)+' h · Abra uma linha para consultar aceite e dependências.';
+$('rows').replaceChildren();
+for(const t of ts){
+const row=node('details',$('rows'),'');row.id=t.id;
+const s=node('summary',row,'');node('b',s,t.id);for(const v of [t.tarefa,t.responsavel,t.horas+' h',t.estado])node('span',s,v);
+const a=node('article',row,'');node('strong',a,etapas[t.etapa].nome+' / '+group(t).nome+' · Complexidade '+t.complexidade.toLowerCase());
+node('p',a,t.aceite);node('p',a,'Base técnica · '+t.base);
+if(t.depende.length){node('span',a,'Depende de ');for(const k of t.depende)node('button',a,k).onclick=()=>go(k)}else node('span',a,'Sem dependências.');
+}}
+$('query').oninput=$('owner').onchange=$('state').onchange=render;$('reset').onclick=()=>{clearFilters();render()};render();
+</script></html>

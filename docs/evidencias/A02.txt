@@ -1,0 +1,12 @@
+• A02: MCP SketchUp validado em leitura no SketchUp 27.0.300. Cliente e extensão MCP estão na versão 0.5.0 e
+  são compatíveis.
+
+  O MCP retorna medidas em mm; a opção Ruby LengthUnit retornou 0 (valor bruto, sem interpretação). A
+  ferramenta ativa é SelectionTool (21022). No nível principal há 119 entidades: 33 faces e 86 arestas. A
+  seleção contém 18 itens: 6 faces e 12 arestas.
+
+  As classes de observador incluem AppObserver, ModelObserver, EntitiesObserver, SelectionObserver,
+  ToolsObserver e ViewObserver; os respectivos alvos aceitam add_observer. Não registrei observadores nem
+  simulei mouse ou teclado, então eventos de interação ainda não foram validados. Cena, câmera e seleção
+  permaneceram intactas. eval_ruby exigiu aprovação no Codex; a introspecção somente leitura foi executada
+  pelo Agy.
