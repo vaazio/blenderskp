@@ -9,6 +9,7 @@ _ADDED_KEYMAPS: list[tuple[bpy.types.KeyMap, bpy.types.KeyMapItem]] = []
 # SketchUp mode bindings
 # (idname, key, value, shift, ctrl, alt, properties_dict)
 SKETCHUP_VIEW3D_SHORTCUTS = [
+    ('skp.search_commands', 'S', 'PRESS', True, False, False, {}),
     # Core Selection & Drawing
     ("skp.exit_edit_context", 'ESC', 'PRESS', False, False, False, {}),
     ("skp.tool_select", 'SPACE', 'PRESS', False, False, False, {}),

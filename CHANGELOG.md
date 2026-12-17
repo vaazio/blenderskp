@@ -1,5 +1,11 @@
 # Histórico do BlenderSKP
 
+## [0.2.7](dist/blenderskp-0.2.7.zip) · 17/12/2026
+
+Busca dos comandos existentes pela barra, Help e Shift+S. Filtro por palavras, seleção por setas, Enter para executar e Esc em duas etapas. A busca geral do Blender permanece em Help. [UI-04](docs/validacoes/UI-04.md) registra limites. Testes gráficos de busca, isolamento e recarga passaram no Blender 5.2.6 e 5.3.0. Manifesto validado nos dois. Instalada no Flatpak 5.3, 55 arquivos conferidos, preferências preservadas.
+
+SHA-256 `d14c8d487a477ec1fa4b41fe0bcedf5922ad35db46b6fdf2db9125aaae27ec52`
+
 ## [0.2.6](dist/blenderskp-0.2.6.zip) · 17/12/2026
 
 Menus informam quando uma ação está indisponível na seleção ou contexto de edição. [Teste de UI-04](docs/validacoes/UI-04.md) passou no Blender 5.2.6 e 5.3.0, com regressão gráfica no 5.3. Manifesto validado nos dois. Instalada no Flatpak com 54 arquivos conferidos e preferências preservadas. Busca própria permanece pendente.

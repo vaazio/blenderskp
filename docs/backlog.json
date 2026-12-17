@@ -1193,8 +1193,11 @@
       "aceite": "Sem região sobreposta em 1366×768 e 1920×1080",
       "base": "ui/toolbar.py · ui/tray_overlay.py · test_immersive",
       "referencia": "INVENTARIO.md#ui",
-      "estado": "Pendente",
-      "evidencia": ""
+      "estado": "Concluído",
+      "evidencia": "validacoes/UI-03.md",
+      "versao": "0.2.6",
+      "executor": "Coordenador",
+      "horas_reais": null
     },
     {
       "id": "UI-04",
@@ -1211,7 +1214,7 @@
       "referencia": "INVENTARIO.md#ui",
       "estado": "Em desenvolvimento",
       "evidencia": "validacoes/UI-04.md",
-      "versao": "0.2.6",
+      "versao": "0.2.7",
       "executor": "Coordenador"
     },
     {

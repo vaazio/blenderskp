@@ -33,12 +33,13 @@ TOOLS = {
     'zoom': ('Zoom', 'Z', 'Drag vertically to zoom in or out.'),
     'zoom_extents': ('Zoom Extents', 'Shift+Z', 'Frame the entire model in the viewport.'),
 }
-GROUPS = (('select',), ('eraser', 'line', 'arc', 'rectangle'),
+GROUPS = (('skp.search_commands', 'select'), ('eraser', 'line', 'arc', 'rectangle'),
           ('pushpull', 'offset', 'move', 'rotate', 'scale'),
           ('tape', 'paint'), ('orbit', 'pan', 'zoom', 'zoom_extents'))
 DROPS = {'rectangle': ('rectangle', 'circle'), 'pushpull': ('pushpull', 'followme'),
          'zoom': ('zoom', 'zoom_window', 'zoom_extents')}
 LABELS = {
+    'skp.search_commands': 'Search',
     'exit': 'Native Blender', 'wm.read_homefile': 'New…', 'wm.open_mainfile': 'Open…',
     'wm.save_mainfile': 'Save', 'wm.save_as_mainfile': 'Save As…',
     'ed.undo': 'Undo', 'ed.redo': 'Redo', 'select_all': 'Select All',
@@ -68,7 +69,7 @@ MENUS = {
                'ISO', 'TOP', 'FRONT', 'BACK', 'LEFT', 'RIGHT'),
     'Draw': ('line', 'arc', 'rectangle', 'circle'),
     'Tools': ('select', 'eraser', *GROUPS[2], 'followme', 'tape', 'paint', 'skp.clear_guides'),
-    'Help': ('help', 'wm.search_menu', 'skp.install_app_template', 'exit'),
+    'Help': ('help', 'skp.search_commands', 'wm.search_menu', 'skp.install_app_template', 'exit'),
 }
 # SketchUp 2027 Qt6 / Trimble Modus Light UI Palette (measured from SketchUp 27.0.300)
 BAR = (0.945, 0.945, 0.965, 1.0)     # #F1F1F6 toolbar / menubar
@@ -112,11 +113,11 @@ def layout(width, height, menu=''):
     overflow = []
     for group in GROUPS:
         for key in group:
-            size = 48 if key in DROPS else 34
+            size = 60 if key == 'skp.search_commands' else 48 if key in DROPS else 34
             if overflow or x + size > right - 30:
                 overflow.extend(DROPS.get(key, (key,)))
                 continue
-            controls.append((key, x, y, 34, 34))
+            controls.append((key, x, y, 60 if key == 'skp.search_commands' else 34, 34))
             if key in DROPS:
                 controls.append(('+' + key, x+34, y, 14, 34))
             x += size

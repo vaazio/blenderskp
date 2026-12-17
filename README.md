@@ -1,6 +1,6 @@
 # BlenderSKP — Interface SketchUp + Ferramentas CAD para Blender 5.2+ / 5.3
 
-[Baixar 0.2.6](dist/blenderskp-0.2.6.zip) · [Histórico](CHANGELOG.md) · [Plano diretor](docs/PLANO_DIRETOR.md) · [Cronograma](docs/CRONOGRAMA.md) · [Painel local](docs/painel.html) · [Próxima tarefa](docs/STATUS.md)
+[Baixar 0.2.7](dist/blenderskp-0.2.7.zip) · [Histórico](CHANGELOG.md) · [Plano diretor](docs/PLANO_DIRETOR.md) · [Cronograma](docs/CRONOGRAMA.md) · [Painel local](docs/painel.html) · [Próxima tarefa](docs/STATUS.md)
 
 **BlenderSKP** transforma o Blender 5.2 LTS / 5.3 em um ambiente visual e funcional familiar para quem vem do **SketchUp**, sem abrir mão de nenhum recurso nativo do Blender (**Cycles, EEVEE, Modifiers, Shading, Geometry Nodes, Animação**).
 
@@ -34,7 +34,7 @@ Usar Python 3.11 ou superior. Cada revisão distribuída recebe uma nova versão
 ```bash
 python3 scripts/package_extension.py
 ```
-O arquivo gerado em `dist/blenderskp-0.2.6.zip` pode ser arrastado diretamente para dentro da janela do Blender 5.2+/5.3 (ou instalado em *Edit > Preferences > Get Extensions > Install from Disk*).
+O arquivo gerado em `dist/blenderskp-0.2.7.zip` pode ser arrastado diretamente para dentro da janela do Blender 5.2+/5.3 (ou instalado em *Edit > Preferences > Get Extensions > Install from Disk*).
 
 O ZIP inclui o template opcional. Após habilitar a extensão, entre no **Modo SketchUp** e escolha **Ajuda → Instalar template inicial**. Volte ao **Blender Nativo** e abra **File > New > BlenderSKP** para iniciar uma cena com o template.
 

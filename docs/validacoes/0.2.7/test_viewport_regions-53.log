@@ -1,0 +1,12 @@
+PASS 1366 768 1 overflow False tools 18
+PASS 1366 768 1.25 overflow False tools 18
+PASS 1366 768 1.5 overflow False tools 18
+PASS 1920 1080 1 overflow False tools 18
+PASS 1920 1080 1.25 overflow False tools 18
+PASS 1920 1080 1.5 overflow False tools 18
+PASS 1024 768 1 overflow False tools 18
+PASS 1024 768 1.25 overflow True tools 18
+PASS 1024 768 1.5 overflow True tools 18
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

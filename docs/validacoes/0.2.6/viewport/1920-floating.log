@@ -1,0 +1,12 @@
+SCALE 1 1.25 1920 1080
+SCALE 1.25 1.5555555820465088 1920 1080
+SCALE 1.5 1.875 1920 1080
+SCALE 2 2.5 1920 1080
+TOOL LINE
+Info: Reversed 6 face(s)
+TOOL LINE
+Info: Reversed 6 face(s)
+PASS immersive
+00:18.757  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
