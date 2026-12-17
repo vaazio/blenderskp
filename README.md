@@ -123,3 +123,16 @@ flatpak run --env=BLENDER_USER_CONFIG=/tmp/skp-loose --filesystem="$PWD:ro" org.
 flatpak run --env=BLENDER_USER_CONFIG=/tmp/skp-fm --filesystem="$PWD:ro" org.blender.Blender -b --factory-startup --python-exit-code 1 --python "$PWD/tests/test_followme.py"
 flatpak run --env=BLENDER_USER_CONFIG=/tmp/skp-fm-gui --filesystem="$PWD:ro" org.blender.Blender --factory-startup --python-exit-code 1 --enable-event-simulate --python "$PWD/tests/test_followme.py"
 ```
+
+
+---
+
+## Contribuidores
+
+Este projeto é desenvolvido em colaboração entre direção humana e agentes de IA (*AI-assisted / vibe coded*), com testes automatizados e validação de paridade no Blender e no SketchUp.
+
+- **vaazio (VD)** — mantenedor e direção do projeto
+- **Antigravity (Agy)** *(Google DeepMind)* — agente co-autor
+- **Codex** *(OpenAI)* — agente co-autor
+
+Veja detalhes e a convenção de `Co-authored-by:` em [CONTRIBUTORS.md](CONTRIBUTORS.md).
