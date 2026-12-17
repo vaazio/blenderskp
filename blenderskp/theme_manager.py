@@ -105,6 +105,9 @@ def _target_screens(context: bpy.types.Context, screens_override=None) -> list[b
 
 _SAVED_USER_WORLDS: dict[str, str] = {}
 _SKP_SHADOW_WORLD_NAME = "SKP_ShadowWorld"
+# Session IDs survive renaming and do not hold references to removed RNA data.
+_shadow_world_uid = None
+_sun_states = {}
 
 
 def _get_or_create_shadow_world(ambient_strength: float = 0.72) -> bpy.types.World:
@@ -113,9 +116,12 @@ def _get_or_create_shadow_world(ambient_strength: float = 0.72) -> bpy.types.Wor
     Replaces ``studio.exr`` while Display Shadows is ON so EEVEE Next NEVER extracts
     a second phantom HDRI sun shadow alongside ``SKP_Sun``.
     """
-    world = bpy.data.worlds.get(_SKP_SHADOW_WORLD_NAME)
+    global _shadow_world_uid
+    # Never rebuild a user's node tree just because its name matches ours.
+    world = next((w for w in bpy.data.worlds if w.session_uid == _shadow_world_uid), None)
     if world is None:
         world = bpy.data.worlds.new(_SKP_SHADOW_WORLD_NAME)
+        _shadow_world_uid = world.session_uid
     world["skp_managed_world"] = True
     if hasattr(world, "use_sun_shadow"):
         world.use_sun_shadow = False
@@ -163,7 +169,8 @@ def _ensure_managed_sun(scene: bpy.types.Scene) -> bpy.types.Object:
         ),
         None,
     )
-    if sun is None:
+    created = sun is None
+    if created:
         sun_data = bpy.data.lights.new("SKP_Sun", type='SUN')
         sun_data.energy = 1.8
         sun_data.angle = math.radians(0.4)
@@ -171,7 +178,44 @@ def _ensure_managed_sun(scene: bpy.types.Scene) -> bpy.types.Object:
         sun = bpy.data.objects.new("SKP_Sun", sun_data)
         sun["skp_managed_sun"] = True
         scene.collection.objects.link(sun)
+    if sun.session_uid not in _sun_states:
+        _sun_states[sun.session_uid] = (
+            scene.session_uid, sun.data.session_uid, created, tuple(sun.rotation_euler),
+            sun.data.energy, sun.data.angle, sun.data.use_shadow,
+        )
     return sun
+
+
+def _restore_suns(scene=None):
+    """Undo only changes made to lights during this mode session."""
+    for uid, state in list(_sun_states.items()):
+        scene_uid, data_uid, created, rotation, energy, angle, shadows = state
+        if scene and scene.session_uid != scene_uid:
+            continue
+        del _sun_states[uid]
+        sun = next((o for o in bpy.data.objects if o.session_uid == uid), None)
+        if not sun or not sun.data or sun.data.session_uid != data_uid:
+            continue
+        light = sun.data
+        if created:
+            owner = next((s for s in bpy.data.scenes if s.session_uid == scene_uid), None)
+            if owner and sun.name in owner.collection.objects:
+                owner.collection.objects.unlink(sun)
+                if not sun.users:
+                    bpy.data.objects.remove(sun)
+                if not light.users:
+                    bpy.data.lights.remove(light)
+        else:
+            sun.rotation_euler = rotation
+            light.energy, light.angle, light.use_shadow = energy, angle, shadows
+
+
+def _release_shadow_world():
+    global _shadow_world_uid
+    world = next((w for w in bpy.data.worlds if w.session_uid == _shadow_world_uid), None)
+    if world and not world.users:
+        bpy.data.worlds.remove(world)
+    _shadow_world_uid = None
 
 
 def _restore_user_world(scene: bpy.types.Scene) -> None:
@@ -327,6 +371,9 @@ def restore_viewports_from_snapshot(context: bpy.types.Context, snap_json: str) 
             except Exception:
                 pass
         _SAVED_USER_WORLDS.pop(sc_name, None)
+
+    _restore_suns()
+    _release_shadow_world()
 
     inp_data = data.get("input_prefs", {})
     if inp_data and context and hasattr(context, "preferences"):
@@ -669,6 +716,7 @@ def apply_shadows_settings(context: bpy.types.Context, screens_override=None):
         else:
             # Shadows OFF: disable EEVEE cast shadows & Fast GI so studio.exr NEVER casts a phantom shadow!
             _restore_user_world(scene)
+            _restore_suns(scene)
             if hasattr(scene, "eevee"):
                 if hasattr(scene.eevee, "use_shadows"):
                     scene.eevee.use_shadows = False

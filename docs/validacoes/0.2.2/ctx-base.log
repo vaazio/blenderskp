@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_context_geometry.py", line 77, in <module>
+    draw_outside(inner)
+    ~~~~~~~~~~~~^^^^^^^
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_context_geometry.py", line 40, in draw_outside
+    assert line != obj and cad.is_loose_mesh(line), obj.name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ChildMesh
+PASS nested endpoints [(7.0, 32.0, 5.0), (10.0, 32.0, 5.0)]
+PASS closed Parent 1F/4E, outside 0F/1E
+PASS closed Nested 1F/4E, outside 0F/1E
+PASS nested edit 2F/7E and parent intact
+
+Error: script failed, file: '/home/vd/IA/CODE/BLENDERSKP/tests/test_context_geometry.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

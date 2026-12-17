@@ -1,0 +1,12 @@
+BLENDER 5.3.0
+ROOT HIT Inner
+Traceback (most recent call last):
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_context_ui.py", line 135, in tick
+    return next(steps)
+  File "/home/vd/IA/CODE/BLENDERSKP/tests/test_context_ui.py", line 81, in run
+    assert ctx.active_object==outer and ctx.mode=='OBJECT'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+00:03.868  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

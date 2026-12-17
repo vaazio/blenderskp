@@ -1,0 +1,8 @@
+PASS clicks
+PASS windows, tray and snap
+00:05.070  blend            | Read blend: "/tmp/tmpjsc5qb_n/test.blend"
+Info: Saved copy as "test.blend"
+PASS lifecycle
+00:05.781  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit
