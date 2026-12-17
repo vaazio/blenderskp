@@ -520,13 +520,19 @@ def auto_heal_bridge_edges(
     return healed
 
 
+def container_path(obj: Optional[bpy.types.Object]) -> tuple:
+    """Marked mesh ancestors in opening order, including the hit container itself."""
+    path = []
+    while obj is not None:
+        if obj.type == 'MESH' and (obj.get("skp_is_group") or obj.get("skp_is_component")):
+            path.append(obj)
+        obj = obj.parent
+    return tuple(reversed(path))
+
+
 def is_loose_mesh(obj: Optional[bpy.types.Object]) -> bool:
-    """Return True if ``obj`` is a SketchUp loose-geometry mesh (not a Group or Component)."""
-    if obj is None or obj.type != 'MESH' or obj.data is None:
-        return False
-    if obj.get("skp_is_group") or obj.get("skp_is_component"):
-        return False
-    return True
+    """Only root geometry can receive sticky edits outside an edit context."""
+    return obj is not None and obj.type == 'MESH' and obj.data is not None and not container_path(obj)
 
 
 def _is_editable_sketch_target(obj: Optional[bpy.types.Object]) -> bool:

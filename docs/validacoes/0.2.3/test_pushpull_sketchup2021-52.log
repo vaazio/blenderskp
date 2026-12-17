@@ -1,0 +1,26 @@
+  [PASS] A1 (2D 2x2 -> +1m): 6F/12E copl=0 colin=0 vol=4.000
+  [PASS] A2 (cube 2x2x2 top +1m): 6F/12E copl=0 colin=0 vol=12.000
+  [PASS] E  (cube top +1m Ctrl): 11F/20E copl=0 colin=0
+  [PASS] B1 (window -0.2m exact cutout, limit=-0.20): 12F/28E manifold=True vol=2.200
+  [PASS] B2 (window -0.3m past back, no punch): 12F/26E colin=0
+  [PASS] I  (door z=0 -0.2m cutout): 10F/24E copl=0 colin=0 vol=1.980
+  [PASS] C1 (4x2x2 split -> -1m L-step): 8F/18E copl=0 colin=0 vol=12.000
+  [PASS] D1 (C1 step back +1m flush): 7F/15E copl=1 colin=0 vol=16.000
+  [PASS] H  (D1 different material): 7F/15E copl=1 colin=0 vol=16.000
+  [PASS] J1 (close L-step sideways): 7F/15E copl=1 colin=0 vol=16.000
+  [PASS] C2 (4x2x2 split -> -2m cube): 6F/12E copl=0 colin=0 vol=8.000
+  [PASS] G1 (1x1 corner -> -1m): 9F/21E copl=0 colin=0 vol=7.000
+  [PASS] G2 (1x1 corner -> -2m L-solid): 8F/18E copl=0 colin=0 vol=6.000
+  [PASS] L  (T-wall strip +2m): 10F/24E copl=0 colin=0 vol=3.000
+  [PASS] L2 (T-wall back -2m flush): 8F/18E copl=2 colin=0 vol=2.000
+  [PASS] D2 (island +1m then -1m flush): 8F/18E copl=6 colin=0 vol=16.000
+  [PASS] Sequential R+P building (zero shadows/non-manifold): 13F/33E vol=35.750
+  [PASS] W1 (Wall on base, pull +4m forward): 6VF/16E z0_area=160.0m2
+  [PASS] W2 (Wall on base, push -3m backward): 6VF/16E z0_area=188.0m2
+  [PASS] W3 (Wall on base, pull +10m past border -> U-base): 6VF/19E z0_area=144.0m2
+  [PASS] W4 (Wall on base, push -6m flush -> healed 1F/4E): 1VF/4E z0_area=200.0m2
+
+ALL 18 SKETCHUP 2021/2027 PUSH/PULL BENCHMARKS PASSED!
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

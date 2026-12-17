@@ -96,7 +96,7 @@ def _is_closed_group_or_component(obj: Optional[bpy.types.Object]) -> bool:
     """In SketchUp, closed Groups/Components cannot be Push/Pulled until opened (Edit Mode)."""
     if obj is None or obj.type != 'MESH' or obj.mode == 'EDIT':
         return False
-    return bool(obj.get("skp_is_group") or obj.get("skp_is_component"))
+    return not is_loose_mesh(obj)
 
 
 def _snapshot_mesh_bm(obj: bpy.types.Object) -> Optional[bmesh.types.BMesh]:
