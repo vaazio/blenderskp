@@ -1,10 +1,10 @@
 # Estado do plano
 
-**Próxima tarefa elegível** · UI-01 · [Detalhes](CRONOGRAMA.md) · [Primeira especificação](especificacoes/INF-01.md)
+**Próxima tarefa elegível** · UI-03 · [Detalhes](CRONOGRAMA.md) · [Primeira especificação](especificacoes/INF-01.md)
 
-13 de 386 tarefas de execução concluídas. A auditoria anterior e a existência de código não contam como validação de paridade.
+15 de 386 tarefas de execução concluídas. A auditoria anterior e a existência de código não contam como validação de paridade.
 
-Elegíveis pelas dependências, em ordem recomendada: UI-01
+Elegíveis pelas dependências, em ordem recomendada: UI-03
 
 Responsável|Horas estimadas
 ---|---:
@@ -12,12 +12,11 @@ MOSAICO|1148
 MOSAICO-VM|201
 Coordenador|268
 
-Esforço restante de referência · 1562 h. Consultar [auditoria e riscos](ARQUITETURA.md) antes de começar.
+Esforço restante de referência · 1557 h. Consultar [auditoria e riscos](ARQUITETURA.md) antes de começar.
 
 ## Evidências em aberto
 
-- [UI-01 · Observar janela e barras](validacoes/UI-01.md) · Em investigação
-- [UI-02 · Especificar janela e barras](especificacoes/UI-02.md) · Em investigação
+- [UI-04 · Organizar menus e busca](validacoes/UI-04.md) · Em desenvolvimento
 
 ## Evidências das tarefas concluídas
 
@@ -34,3 +33,5 @@ Esforço restante de referência · 1562 h. Consultar [auditoria e riscos](ARQUI
 - [CTX-04 · Proteger contêiner fechado](validacoes/CTX.md) · 0.2.3
 - [CTX-05 · Isolar edição](validacoes/CTX.md) · 0.2.5
 - [CTX-06 · Revisar contexto mínimo de edição](validacoes/CTX.md) · 0.2.5
+- [UI-01 · Observar janela e barras](validacoes/UI-01.md) · 0.2.5
+- [UI-02 · Especificar janela e barras](especificacoes/UI-02.md) · 0.2.5

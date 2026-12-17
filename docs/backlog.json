@@ -1155,10 +1155,11 @@
       "aceite": "Registrar cenário inicial, sequência, resultado, cancelamento e limite de janela e barras. Indexar todos os comandos do grupo ou justificar indisponibilidade.",
       "base": "ui/toolbar.py · ui/tray_overlay.py · test_immersive",
       "referencia": "INVENTARIO.md#ui",
-      "estado": "Em investigação",
+      "estado": "Concluído",
       "evidencia": "validacoes/UI-01.md",
-      "versao": "0.2.4",
-      "executor": "Coordenador"
+      "versao": "0.2.5",
+      "executor": "Coordenador",
+      "horas_reais": null
     },
     {
       "id": "UI-02",
@@ -1173,10 +1174,11 @@
       "aceite": "Relacionar estados, eventos, invariantes e divergências à evidência e ao código. Definir tolerância e teste negativo.",
       "base": "ui/toolbar.py · ui/tray_overlay.py · test_immersive",
       "referencia": "INVENTARIO.md#ui",
-      "estado": "Em investigação",
+      "estado": "Concluído",
       "evidencia": "especificacoes/UI-02.md",
-      "versao": "0.2.4",
-      "executor": "Coordenador"
+      "versao": "0.2.5",
+      "executor": "Coordenador",
+      "horas_reais": null
     },
     {
       "id": "UI-03",
@@ -1207,8 +1209,10 @@
       "aceite": "Cada entrada acessível dispara o operador esperado ou informa indisponibilidade",
       "base": "ui/toolbar.py · ui/tray_overlay.py · test_immersive",
       "referencia": "INVENTARIO.md#ui",
-      "estado": "Pendente",
-      "evidencia": ""
+      "estado": "Em desenvolvimento",
+      "evidencia": "validacoes/UI-04.md",
+      "versao": "0.2.6",
+      "executor": "Coordenador"
     },
     {
       "id": "UI-05",

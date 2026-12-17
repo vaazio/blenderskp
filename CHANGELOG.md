@@ -1,5 +1,11 @@
 # Histórico do BlenderSKP
 
+## [0.2.6](dist/blenderskp-0.2.6.zip) · 17/12/2026
+
+Menus informam quando uma ação está indisponível na seleção ou contexto de edição. [Teste de UI-04](docs/validacoes/UI-04.md) passou no Blender 5.2.6 e 5.3.0, com regressão gráfica no 5.3. Manifesto validado nos dois. Instalada no Flatpak com 54 arquivos conferidos e preferências preservadas. Busca própria permanece pendente.
+
+SHA-256 `3588ae5f239d71753b2dc4b5d71f8633478ab682b7586dc36b67090fb22f11a3`
+
 ## [0.2.5](dist/blenderskp-0.2.5.zip) · 17/12/2026
 
 Ao editar grupos e componentes, a seleção interna anterior é limpa. Ao voltar à raiz por Esc, clique no vazio ou menu, o contêiner deixa de ficar selecionado. Dentro do contexto, Esc cancela a cadeia de Linha e mantém a ferramenta. Espaço volta a Select. [Comparação com o SketchUp 27.0.300](docs/validacoes/CTX-01.md) e [oito suítes](docs/validacoes/CTX.md) nos dois Blenders. [Validação do pacote](docs/validacoes/0.2.5/pacote.log) no Blender 5.2.6 LTS e 5.3.0. Instalada no Flatpak 5.3 com preferências preservadas.

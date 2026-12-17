@@ -1,0 +1,11 @@
+00:01.261  blend            | Read blend: "/home/vd/IA/CODE/BLENDERSKP/app_template/startup.blend"
+SCALE 1 1.25 2828 1785
+SCALE 1.25 1.5555555820465088 2828 1785
+SCALE 1.5 1.875 2828 1785
+SCALE 2 2.5 2828 1785
+TOOL LINE
+TOOL LINE
+PASS immersive
+00:13.701  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

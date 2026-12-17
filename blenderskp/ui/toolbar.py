@@ -261,6 +261,11 @@ def run(ctx, key):
         op = getattr(getattr(bpy.ops, namespace), name)
         if op.poll():
             op('INVOKE_REGION_WIN')
+        else:
+            message = label(key) + ' is unavailable in the current selection or editing context.'
+            ctx.window_manager.popup_menu(
+                lambda self, context: self.layout.label(text=message),
+                title='Command unavailable', icon='INFO')
     else:
         bpy.ops.skp.viewport_action('INVOKE_REGION_WIN', action='skp.'+key)
 
