@@ -4,6 +4,7 @@ import blf
 import gpu
 from ..mode_manager import is_sketchup_context
 from ..vcb import _draw_rect_2d
+from . import command_state
 
 _active = {}
 
@@ -48,7 +49,11 @@ class SKP_OT_search_commands(bpy.types.Operator):
 
     def geometry(self):
         s = bpy.context.preferences.system.ui_scale
-        return s, 10*s, self.region.height-65*s, min(420*s, self.region.width-20*s), 27*s
+        return s, 10*s, self.region.height-65*s, min(420*s, self.region.width-20*s), 48*s
+
+    def visible_count(self):
+        s,x,top,w,row = self.geometry()
+        return max(1,min(8,int((top-30*s)/row)-1))
 
     def draw_overlay(self):
         ctx = bpy.context
@@ -57,9 +62,9 @@ class SKP_OT_search_commands(bpy.types.Operator):
         from . import toolbar
         s,x,top,w,row = self.geometry()
         items = results(self.query)
-        start = max(0,self.index-7)
+        start = max(0,self.index-self.visible_count()+1)
         labels = [self.query+'|' if self.query else 'Search BlenderSKP…'] + [
-            toolbar.label(k) for k in items[start:start+8]]
+            toolbar.label(k) for k in items[start:start+self.visible_count()]]
         if not items:
             labels.append('No matching commands')
         shader = gpu.shader.from_builtin('UNIFORM_COLOR')
@@ -73,9 +78,18 @@ class SKP_OT_search_commands(bpy.types.Operator):
                 blf.size(0,round(12*s))
                 while label and blf.dimensions(0,label)[0]>w-20*s:
                     label=label[:-1]
-                blf.color(0,.05,.1,.15,1)
-                blf.position(0,x+8*s,y+8*s,0)
+                enabled = not i or not items or command_state.enabled(ctx,items[start+i-1])
+                blf.color(0,*( (.05,.1,.15,1) if enabled else (.5,.5,.5,1)))
+                blf.position(0,x+8*s,y+29*s,0)
                 blf.draw(0,label)
+                if i and items:
+                    description,shortcut = command_state.details(items[start+i-1])
+                    text = (shortcut+'  '+description).strip()
+                    blf.size(0,round(10*s))
+                    while text and blf.dimensions(0,text)[0]>w-16*s:
+                        text=text[:-1]
+                    blf.position(0,x+8*s,y+10*s,0)
+                    blf.draw(0,text)
         finally:
             gpu.state.blend_set(old)
 
@@ -101,14 +115,17 @@ class SKP_OT_search_commands(bpy.types.Operator):
                 if event.type=='LEFTMOUSE':
                     s,x,top,w,row=self.geometry()
                     i=int((top-event.mouse_region_y)//row)-1
-                    if not (x<=event.mouse_region_x<x+w and 0<=i<min(8,len(items))):
+                    if not (x<=event.mouse_region_x<x+w and 0<=i<min(self.visible_count(),len(items))):
                         if event.mouse_region_y>top-row and x<=event.mouse_region_x<x+w:
                             return {'RUNNING_MODAL'}
                         self.finish()
                         return {'CANCELLED'}
-                    self.index=max(0,self.index-7)+i
+                    self.index=max(0,self.index-self.visible_count()+1)+i
                 if items:
                     key=items[self.index]
+                    if not command_state.enabled(ctx,key):
+                        self.area.tag_redraw()
+                        return {'RUNNING_MODAL'}
                     self.finish()
                     from .toolbar import run
                     run(ctx,key)

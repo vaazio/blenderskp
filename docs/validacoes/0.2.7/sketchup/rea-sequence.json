@@ -1,0 +1,50 @@
+[
+    {
+        "args":  {
+                     "path":  "C:\\Program Files\\SketchUp\\SketchUp 2027\\SketchUp\\SketchUp.exe"
+                 },
+        "tool":  "open_binary"
+    },
+    {
+        "args":  {
+                     "max_nodes":  60,
+                     "window_id":  66828,
+                     "native_ui_deadline_ms":  60000,
+                     "pid":  14680,
+                     "screenshot":  true,
+                     "accessibility":  true
+                 },
+        "tool":  "observe_native_ui"
+    },
+    {
+        "args":  {
+                     "steps":  [
+                                   {
+                                       "kind":  "click",
+                                       "path":  [
+                                                    1,
+                                                    1,
+                                                    0
+                                                ]
+                                   },
+                                   {
+                                       "kind":  "wait",
+                                       "milliseconds":  1500
+                                   }
+                               ],
+                     "accessibility":  true,
+                     "native_ui_deadline_ms":  60000,
+                     "window_id":  66828,
+                     "max_nodes":  60,
+                     "screenshot":  true,
+                     "pid":  14680
+                 },
+        "tool":  "capture_native_ui_scenario"
+    },
+    {
+        "args":  {
+
+                 },
+        "tool":  "close_binary"
+    }
+]

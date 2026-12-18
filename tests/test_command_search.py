@@ -90,6 +90,21 @@ def run():
     key('S',shift=True)
     yield .4
     assert ctx.window.as_pointer() in search._active
+    for c in 'close group':
+        key(c.upper() if c != ' ' else 'SPACE',unicode=c)
+        yield .05
+    op=search._active[ctx.window.as_pointer()]
+    assert search.results(op.query)==['skp.exit_edit_context']
+    key('RET')
+    yield .2
+    assert search._active and ctx.mode=='OBJECT'
+    with viewport():
+        scale,x,top,width,row=op.geometry()
+        point=(int(ctx.region.x+x+10),int(ctx.region.y+top-row*1.5))
+    yield from click(point)
+    assert search._active and ctx.mode=='OBJECT'
+    key('ESC')
+    yield .2
     for c in 'line':
         key(c.upper(),unicode=c)
         yield .1

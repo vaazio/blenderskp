@@ -1,0 +1,6 @@
+BLENDER 5.3.0
+Warning: 1 × Draw window and swap: 5.0069 ms, average: 5.00690599 ms
+PASS search shortcut, filter, two Esc, execute, no results
+00:08.543  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

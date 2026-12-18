@@ -14,3 +14,8 @@ Em sessão Herdr, ler `~/.config/herdr-app/AGENTS.md` e as instruções locais. 
 
 - Ao delegar, informar o terminal de retorno confirmado por herdr-app ls e hc get. O endereço automático do envelope pode apontar para terminal antigo.
 - Ao concluir, gravar o relatório e enviar o retorno com hc send --if idle ao destinatário confirmado. Escrever o nome do agente na resposta local não entrega a mensagem. Se o envio não iniciar ou o destinatário estiver ocupado, registrar a pendência e o resultado do comando. O coordenador acompanha o relatório e o terminal até receber o resultado.
+
+## Instalação e publicação
+
+- Por instrução do VD, instalar a extensão somente mediante solicitação direta e explícita. Empacotar, validar e publicar não autoriza instalar.
+- A publicação e os retornos de versão são tratados diretamente com MOSAICO agy em fedora/t3q. Não reportar a fedora/t4f.

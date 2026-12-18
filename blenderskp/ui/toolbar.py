@@ -39,7 +39,7 @@ GROUPS = (('skp.search_commands', 'select'), ('eraser', 'line', 'arc', 'rectangl
 DROPS = {'rectangle': ('rectangle', 'circle'), 'pushpull': ('pushpull', 'followme'),
          'zoom': ('zoom', 'zoom_window', 'zoom_extents')}
 LABELS = {
-    'skp.search_commands': 'Search',
+    'skp.search_commands': 'Search', 'skp.hide': 'Hide',
     'exit': 'Native Blender', 'wm.read_homefile': 'New…', 'wm.open_mainfile': 'Open…',
     'wm.save_mainfile': 'Save', 'wm.save_as_mainfile': 'Save As…',
     'ed.undo': 'Undo', 'ed.redo': 'Redo', 'select_all': 'Select All',
@@ -60,7 +60,7 @@ LABELS = {
 MENUS = {
     'File': ('wm.read_homefile', 'wm.open_mainfile', 'wm.save_mainfile',
              'wm.save_as_mainfile', 'TOPBAR_MT_file_import', 'TOPBAR_MT_file_export', 'exit'),
-    'Edit': ('ed.undo', 'ed.redo', 'select_all', 'select_none', 'delete_selected',
+    'Edit': ('ed.undo', 'ed.redo', 'select_all', 'select_none', 'delete_selected', 'skp.hide',
              'make_group', 'make_component', 'skp.explode_group', 'skp.exit_edit_context',
              'skp.reverse_faces', 'skp.orient_faces'),
     'View': ('tray', 'monochrome', 'skp.toggle_xray', 'back_edges', 'shadows',
@@ -231,6 +231,12 @@ def draw():
 
 
 def run(ctx, key):
+    from .command_state import enabled
+    if not enabled(ctx,key):
+        message = label(key) + ' is unavailable in the current selection or editing context.'
+        ctx.window_manager.popup_menu(lambda self, context: self.layout.label(text=message),
+                                      title='Command unavailable',icon='INFO')
+        return
     if key == 'exit':
         if ctx.scene.skp.active_tool in {'ZOOM', 'PAN', 'ORBIT'}:
             bpy.ops.skp.tool_select()

@@ -1,5 +1,17 @@
 # Histórico do BlenderSKP
 
+## [0.2.9](dist/blenderskp-0.2.9.zip) · 18/12/2026
+
+Hide na busca e no menu Edit para contêineres, malhas inteiras e elementos em edição. Limpa seleção e preserva geometria. Seleção parcial de malha solta na raiz fica desabilitada. [UI-04](docs/validacoes/UI-04.md) registra limites. Testes de Hide e busca passaram em Blender 5.2.6 e 5.3.0. Pacote validado nos dois. Não instalado, conforme instrução do VD.
+
+SHA-256 `4d398fdfbc2f904bd1bff31dcd399f49d6722c059f170582d5fef18a76703912`
+
+## [0.2.8](dist/blenderskp-0.2.8.zip) · 18/12/2026
+
+Busca apresenta comandos indisponíveis em cinza, descrição e atalho conhecido. Enter e clique preservam a busca ao escolher item desabilitado. Disponibilidade de seleção/contexto compartilhada com menus. [UI-04](docs/validacoes/UI-04.md) detalha limites de Copy/Cut/Hide/Paste, ainda sem implementação no catálogo. Matriz, busca por eventos e isolamento de janelas passaram em Blender 5.2.6 e 5.3.0. Manifesto validado nos dois. Instalação e publicação ficam com o coordenador.
+
+SHA-256 `32620f5a32502c82175890e1df3a0b523c674bc26c2d0b9a2eafa6e18b024ade`
+
 ## [0.2.7](dist/blenderskp-0.2.7.zip) · 17/12/2026
 
 Busca dos comandos existentes pela barra, Help e Shift+S. Filtro por palavras, seleção por setas, Enter para executar e Esc em duas etapas. A busca geral do Blender permanece em Help. [UI-04](docs/validacoes/UI-04.md) registra limites. Testes gráficos de busca, isolamento e recarga passaram no Blender 5.2.6 e 5.3.0. Manifesto validado nos dois. Instalada no Flatpak 5.3, 55 arquivos conferidos, preferências preservadas.

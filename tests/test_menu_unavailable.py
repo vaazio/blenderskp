@@ -10,7 +10,7 @@ addon.register()
 messages=[]
 def popup(draw, **kw):
     draw(SimpleNamespace(layout=SimpleNamespace(label=lambda **v:messages.append(v['text']))),None)
-ctx=SimpleNamespace(window_manager=SimpleNamespace(popup_menu=popup))
+ctx=SimpleNamespace(mode=bpy.context.mode,edit_object=bpy.context.edit_object,selected_objects=bpy.context.selected_objects,window_manager=SimpleNamespace(popup_menu=popup))
 assert not bpy.ops.skp.exit_edit_context.poll()
 toolbar.run(ctx,'skp.exit_edit_context')
 assert len(messages)==1 and 'Close Group/Component' in messages[0] and 'unavailable' in messages[0]
