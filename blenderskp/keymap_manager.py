@@ -11,6 +11,7 @@ _ADDED_KEYMAPS: list[tuple[bpy.types.KeyMap, bpy.types.KeyMapItem]] = []
 SKETCHUP_VIEW3D_SHORTCUTS = [
     ('skp.paste', 'V', 'PRESS', False, True, False, {}),
     ('skp.copy', 'C', 'PRESS', False, True, False, {}),
+    ('skp.cut', 'X', 'PRESS', False, True, False, {}),
     ('skp.search_commands', 'S', 'PRESS', True, False, False, {}),
     # Core Selection & Drawing
     ("skp.exit_edit_context", 'ESC', 'PRESS', False, False, False, {}),

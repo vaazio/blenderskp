@@ -1,4 +1,4 @@
-"""Exercise real viewport events for Paste without installing the extension."""
+"""Exercise real viewport events for Paste, Cut and Hide->Undo without installing."""
 import sys
 import traceback
 from pathlib import Path
@@ -48,6 +48,7 @@ def run():
 
     with viewport():
         root = ctx.object
+        root_name = root.name
         root['skp_is_component'] = True
         v = ctx.region_data
         v.view_location = (0, 0, 0)
@@ -60,6 +61,9 @@ def run():
         assert not command_state.enabled(ctx, 'skp.paste')
         assert command_search.results('paste') == ['skp.paste']
         assert command_state.details('skp.paste')[1] == 'Ctrl+V'
+        assert 'skp.cut' in command_search.results('cut')
+        assert command_state.details('skp.cut')[1] == 'Ctrl+X'
+        assert command_state.enabled(ctx, 'skp.cut')
         assert bpy.ops.skp.copy() == {'FINISHED'}
         assert bpy.ops.skp.paste.poll()
         assert command_state.enabled(ctx, 'skp.paste')
@@ -68,8 +72,11 @@ def run():
         bpy.ops.object.mode_set(mode='OBJECT')
         before = state()
         edit_xy, paste_xy = menu_xy('Edit'), menu_xy('/skp.paste', 'Edit')
+        cut_xy = menu_xy('/skp.cut', 'Edit')
+        hide_xy = menu_xy('/skp.hide', 'Edit')
         select_xy = menu_xy('select')
 
+    # 1. Paste via Edit > Paste, cancel with Esc -> returns to SELECT
     event('LEFTMOUSE', edit_xy)
     yield .2
     event('LEFTMOUSE', paste_xy)
@@ -83,6 +90,7 @@ def run():
         assert not geometry_paste._active and ctx.scene.skp.active_tool == 'SELECT'
         assert state() == before
 
+    # 2. Paste via Search, cancel via Select button -> returns to SELECT
     event('S', xy, shift=True)
     yield .2
     for char in 'paste':
@@ -98,6 +106,7 @@ def run():
         assert state() == before
         bpy.ops.ed.undo_push(message='Before Paste test')
 
+    # 3. Paste via Ctrl+V, confirm with LEFTMOUSE -> activates MOVE, Undo/Redo preserve clipboard
     event('V', xy, ctrl=True)
     yield .25
     with viewport():
@@ -109,13 +118,84 @@ def run():
         assert len(bpy.data.objects) == len(before[0]) + 1
         assert len(roots) == 1 and roots[0].get('skp_is_component') and roots[0] != root
         assert roots[0].location != root.location
-        assert not geometry_paste._active and ctx.scene.skp.active_tool == 'SELECT'
+        assert not geometry_paste._active and ctx.scene.skp.active_tool == 'MOVE'
         assert bpy.ops.skp.paste.poll()
         assert bpy.ops.ed.undo() == {'FINISHED'}
     yield .3
     with viewport():
         assert set(bpy.data.objects.keys()) == before[0]
-        assert not geometry_clipboard.entries() and not command_state.enabled(ctx, 'skp.paste')
+        assert not ctx.selected_objects
+        assert geometry_clipboard.entries() and command_state.enabled(ctx, 'skp.paste')
+        assert bpy.ops.ed.redo() == {'FINISHED'}
+    yield .3
+    with viewport():
+        assert len(bpy.data.objects) == len(before[0]) + 1
+        assert geometry_clipboard.entries() and command_state.enabled(ctx, 'skp.paste')
+        assert bpy.ops.ed.undo() == {'FINISHED'}
+    yield .25
+
+    # 4. Hide -> Undo restores visibility WITHOUT restoring selection
+    with viewport():
+        root_obj = bpy.data.objects[root_name]
+        root_obj.select_set(True)
+        ctx.view_layer.objects.active = root_obj
+        bpy.ops.ed.undo_push(message='Before Hide test')
+    event('LEFTMOUSE', edit_xy)
+    yield .2
+    event('LEFTMOUSE', hide_xy)
+    yield .25
+    with viewport():
+        root_obj = bpy.data.objects[root_name]
+        assert root_obj.hide_get() and not ctx.selected_objects
+        assert bpy.ops.ed.undo() == {'FINISHED'}
+    yield .25
+    with viewport():
+        root_obj = bpy.data.objects[root_name]
+        assert not root_obj.hide_get() and not ctx.selected_objects
+
+    # 5. Cut via Ctrl+X -> removes object, clears selection, keeps SELECT; Undo restores without selection + preserves clipboard
+    with viewport():
+        root_obj = bpy.data.objects[root_name]
+        root_obj.select_set(True)
+        ctx.view_layer.objects.active = root_obj
+        bpy.ops.ed.undo_push(message='Before Cut test')
+    event('X', xy, ctrl=True)
+    yield .25
+    with viewport():
+        assert root_name not in bpy.data.objects
+        assert not ctx.selected_objects and ctx.scene.skp.active_tool == 'SELECT'
+        assert geometry_clipboard.entries()
+        assert bpy.ops.ed.undo() == {'FINISHED'}
+    yield .25
+    with viewport():
+        assert root_name in bpy.data.objects
+        assert not ctx.selected_objects
+        assert geometry_clipboard.entries() and command_state.enabled(ctx, 'skp.paste')
+
+    # 6. Cut via Edit > Cut and Search, then Paste after Undo of Cut
+    with viewport():
+        bpy.data.objects[root_name].select_set(True)
+        ctx.view_layer.objects.active = bpy.data.objects[root_name]
+    event('LEFTMOUSE', edit_xy)
+    yield .2
+    event('LEFTMOUSE', cut_xy)
+    yield .25
+    with viewport():
+        assert root_name not in bpy.data.objects
+        assert bpy.ops.ed.undo() == {'FINISHED'}
+    yield .25
+    event('V', xy, ctrl=True)
+    yield .25
+    with viewport():
+        assert geometry_paste._active
+    event('LEFTMOUSE', xy)
+    yield .25
+    with viewport():
+        assert len(bpy.data.objects) == len(before[0]) + 1
+        assert ctx.scene.skp.active_tool == 'MOVE'
+    event('ESC', xy)
+    yield .15
+
     addon.unregister()
     print('PASS Paste menu, search, Ctrl+V, Escape, placement and Undo', flush=True)
 

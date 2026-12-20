@@ -60,6 +60,10 @@ class SKP_SceneProperties(PropertyGroup):
         name="Active Tool",
         default="SELECT",
     )
+    undo_deselect: BoolProperty(
+        default=False,
+        options={'HIDDEN'},
+    )
 
     # Measurements / VCB state (live readout & typed buffer)
     vcb_label: StringProperty(

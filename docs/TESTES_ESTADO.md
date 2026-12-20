@@ -2,10 +2,14 @@
 
 Alvo: Blender 5.3. Política iniciada em 18/12/2026, após a validação do perfil ui-core na 0.2.10. Contar somente lotes de plugin concluídos; rodadas documentais ou de automação não incrementam.
 
-- Lotes concluídos desde a adoção: 1. Último lote: 0.2.11, empacotado e validado; publicação encaminhada separadamente.
+- Lotes concluídos desde a adoção: 2. Último lote: 0.2.12, empacotado e validado; publicação encaminhada separadamente.
 - Próxima regressão periódica N3: ao completar 5 lotes (previsão 0.2.15 se a sequência permanecer contínua).
 - Próxima revisão de necessidade/redundância dos testes: ao completar 10 lotes (previsão 0.2.20). Não remover cobertura só porque nunca falhou; preservar o cenário e a justificativa quando consolidar testes.
 - Função alterada ou dependente afetado: testar imediatamente, sem esperar a cadência. Mudança de API, registro, contexto ou Undo compartilhado antecipa a regressão correspondente.
+
+## Seleção do lote 0.2.12
+
+UI-04 (clipboard em snapshot Python puro, paridade 3D do Paste e edição interna, Cut `skp.cut` e Hide → Undo sem seleção). N1/N2: `ui-core` (3/3), `paste-core` (1/1), `paste-gui` (1/1) e `ui-gui` (2/2) aprovados no Blender 5.3.0. N3 geral não está vencido (2/5 lotes). [Evidências](validacoes/0.2.12/README.md).
 
 ## Seleção do lote 0.2.11
 

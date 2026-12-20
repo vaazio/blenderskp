@@ -39,7 +39,7 @@ GROUPS = (('skp.search_commands', 'select'), ('eraser', 'line', 'arc', 'rectangl
 DROPS = {'rectangle': ('rectangle', 'circle'), 'pushpull': ('pushpull', 'followme'),
          'zoom': ('zoom', 'zoom_window', 'zoom_extents')}
 LABELS = {
-    'skp.copy': 'Copy', 'skp.paste': 'Paste', 'skp.search_commands': 'Search', 'skp.hide': 'Hide',
+    'skp.cut': 'Cut', 'skp.copy': 'Copy', 'skp.paste': 'Paste', 'skp.search_commands': 'Search', 'skp.hide': 'Hide',
     'exit': 'Native Blender', 'wm.read_homefile': 'New…', 'wm.open_mainfile': 'Open…',
     'wm.save_mainfile': 'Save', 'wm.save_as_mainfile': 'Save As…',
     'ed.undo': 'Undo', 'ed.redo': 'Redo', 'select_all': 'Select All',
@@ -60,7 +60,7 @@ LABELS = {
 MENUS = {
     'File': ('wm.read_homefile', 'wm.open_mainfile', 'wm.save_mainfile',
              'wm.save_as_mainfile', 'TOPBAR_MT_file_import', 'TOPBAR_MT_file_export', 'exit'),
-    'Edit': ('skp.copy', 'skp.paste', 'ed.undo', 'ed.redo', 'select_all', 'select_none', 'delete_selected', 'skp.hide',
+    'Edit': ('skp.cut', 'skp.copy', 'skp.paste', 'ed.undo', 'ed.redo', 'select_all', 'select_none', 'delete_selected', 'skp.hide',
              'make_group', 'make_component', 'skp.explode_group', 'skp.exit_edit_context',
              'skp.reverse_faces', 'skp.orient_faces'),
     'View': ('tray', 'monochrome', 'skp.toggle_xray', 'back_edges', 'shadows',

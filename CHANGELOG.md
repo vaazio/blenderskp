@@ -1,5 +1,11 @@
 # Histórico do BlenderSKP
 
+## [0.2.12](dist/blenderskp-0.2.12.zip) · 20/12/2026
+
+Clipboard em snapshot Python puro (sobrevive a Undo/Redo); paridade 3D do Paste com âncora `(min_x, min_y, min_z)` mundial combinada, ativação de `Move` ao confirmar (`Select` ao cancelar) e colagem de geometria solta em contexto aberto preservando instâncias; `Cut` (`skp.cut`) em Edit > Cut, busca e `Ctrl+X` com remoção parcial de face (`FACES_ONLY`) ou face+arestas; Undo de Cut, Hide e Paste restaura estado sem seleção e preserva clipboard. Todos os perfis (`ui-core`, `ui-gui`, `paste-core`, `paste-gui`) passaram no Blender 5.3.0 e o manifesto do ZIP foi validado. [Evidências e limite arquitetural de grupo/componente em contexto aberto](docs/validacoes/0.2.12/README.md). Não instalado.
+
+SHA-256 `bddc57eea9a21bc6362316465addc0faa5af5e9860b46f684747f26014a427ae`
+
 ## [0.2.11](dist/blenderskp-0.2.11.zip) · 20/12/2026
 
 Paste por Edit, busca e Ctrl+V, com prévia sem alterar a cena, confirmação, cancelamento e preservação de hierarquia e vínculos internos. Copy de vértice isolado corrigido. Seis testes selecionados por impacto passaram no Blender 5.3.0, incluindo interação gráfica e Undo; manifesto do ZIP validado no mesmo Blender. [Evidências e limites](docs/validacoes/0.2.11/README.md). Paste limitado à raiz em Object Mode; Undo/Redo limpam o buffer; âncora de conjuntos provisória, comparação SketchUp pendente. Cut ainda ausente. Não instalado. A rotina de testes passa a usar apenas Blender 5.3, conforme orientação do VD.

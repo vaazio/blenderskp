@@ -1,0 +1,7 @@
+BLENDER 5.3.0
+00:03.829  operator         | Selection copied to the BlenderSKP clipboard
+Warning: 1 × Draw window and swap: 4.6855 ms, average: 4.68552398 ms
+PASS search shortcut, filter, two Esc, execute, no results
+00:08.831  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

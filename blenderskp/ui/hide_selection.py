@@ -58,6 +58,7 @@ class SKP_OT_hide(bpy.types.Operator):
                     obj.hide_set(True)
                 obj.select_set(False)
             ctx.view_layer.objects.active=None
+        ctx.scene.skp.undo_deselect=True
         if ctx.area:
             ctx.area.tag_redraw()
         return {'FINISHED'}
