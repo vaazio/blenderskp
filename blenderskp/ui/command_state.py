@@ -5,8 +5,10 @@ from ..tools.cad_geometry import container_path
 
 DESCRIPTIONS = {
     'copy': 'Copy the selected entities to the geometry clipboard.',
+    'skp.copy': 'Copy selected entities to the BlenderSKP session clipboard.',
     'cut': 'Copy and remove the selected entities.',
     'paste': 'Place geometry from the clipboard.',
+    'skp.paste': 'Place geometry from the BlenderSKP session clipboard.',
     'delete_selected': 'Erase the selected entities.',
     'hide': 'Hide the selected entities.',
     'skp.hide': 'Hide the selected entities without deleting geometry.',
@@ -14,7 +16,7 @@ DESCRIPTIONS = {
     'make_component': 'Create a reusable component from the selection.',
     'skp.exit_edit_context': 'Close the current group or component editing context.',
 }
-SHORTCUTS = {'copy':'Ctrl+C', 'cut':'Ctrl+X', 'paste':'Ctrl+V',
+SHORTCUTS = {'skp.copy':'Ctrl+C', 'copy':'Ctrl+C', 'cut':'Ctrl+X', 'paste':'Ctrl+V', 'skp.paste':'Ctrl+V',
              'delete_selected':'Delete', 'make_group':'Ctrl+G', 'make_component':'G'}
 
 def selection_kinds(ctx):
@@ -43,7 +45,8 @@ def context_rule(key, kinds, opened, clipboard=False):
 
 def enabled(ctx,key):
     opened = bool(ctx.edit_object and container_path(ctx.edit_object))
-    if not context_rule(key,selection_kinds(ctx),opened):
+    from . import geometry_clipboard
+    if not context_rule(key,selection_kinds(ctx),opened,bool(geometry_clipboard.entries())):
         return False
     from . import toolbar
     opkey = ('skp.'+key if key in {'make_group','make_component','delete_selected'} else key)

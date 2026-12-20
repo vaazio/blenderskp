@@ -1,0 +1,20 @@
+BLENDER 5.3.0
+Traceback (most recent call last):
+  File "/home/vd/.cache/blenderskp-batch/run-hm1mb0vd/source/tests/test_geometry_paste_ui.py", line 126, in tick
+    return next(steps)
+  File "/home/vd/.cache/blenderskp-batch/run-hm1mb0vd/source/tests/test_geometry_paste_ui.py", line 44, in run
+    addon.register()
+    ~~~~~~~~~~~~~~^^
+  File "/home/vd/.cache/blenderskp-batch/run-hm1mb0vd/source/blenderskp/__init__.py", line 52, in register
+    ui.register()
+    ~~~~~~~~~~~^^
+  File "/home/vd/.cache/blenderskp-batch/run-hm1mb0vd/source/blenderskp/ui/__init__.py", line 8, in register
+    geometry_paste.register()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/vd/.cache/blenderskp-batch/run-hm1mb0vd/source/blenderskp/ui/geometry_paste.py", line 243, in register
+    bpy.utils.register_class(SKP_OT_paste)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+ValueError: expected Operator, SKP_OT_paste class "draw" function to have 2 args, found 1
+00:02.589  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

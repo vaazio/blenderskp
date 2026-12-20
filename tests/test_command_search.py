@@ -87,6 +87,16 @@ def run():
     def key(t, **kw):
         ctx.window.event_simulate(type=t,value='PRESS',x=xy[0],y=xy[1],**kw)
         ctx.window.event_simulate(type=t,value='RELEASE',x=xy[0],y=xy[1])
+    with viewport():
+        outer.select_set(True)
+        ctx.view_layer.objects.active=outer
+    key('C',ctrl=True)
+    yield .3
+    from blenderskp.ui import geometry_clipboard
+    assert geometry_clipboard.entries()
+    assert outer.select_get()
+    with viewport():
+        bpy.ops.object.select_all(action='DESELECT')
     key('S',shift=True)
     yield .4
     assert ctx.window.as_pointer() in search._active

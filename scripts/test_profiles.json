@@ -1,0 +1,50 @@
+{
+  "ui-core": {
+    "background": true,
+    "tests": [
+      {
+        "script": "tests/test_command_state.py",
+        "marker": "PASS availability matrix and live selection"
+      },
+      {
+        "script": "tests/test_geometry_clipboard.py",
+        "marker": "PASS Copy hierarchy, linked meshes, transform, independent snapshot, selected face, cleanup"
+      },
+      {
+        "script": "tests/test_hide_selection.py",
+        "marker": "PASS Hide group descendants, edit face, empty selection, reveal and topology"
+      }
+    ]
+  },
+  "ui-gui": {
+    "background": false,
+    "tests": [
+      {
+        "script": "tests/test_command_search.py",
+        "marker": "PASS search shortcut, filter, two Esc, execute, no results"
+      },
+      {
+        "script": "tests/test_workspace_isolation.py",
+        "marker": "PASS lifecycle"
+      }
+    ]
+  },
+  "paste-core": {
+    "background": true,
+    "tests": [
+      {
+        "script": "tests/test_geometry_paste.py",
+        "marker": "PASS Paste materialization, transforms, shared instances, repetition, rollback and isolated vertex"
+      }
+    ]
+  },
+  "paste-gui": {
+    "background": false,
+    "tests": [
+      {
+        "script": "tests/test_geometry_paste_ui.py",
+        "marker": "PASS Paste menu, search, Ctrl+V, Escape, placement and Undo"
+      }
+    ]
+  }
+}

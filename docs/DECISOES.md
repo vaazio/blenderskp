@@ -1,5 +1,15 @@
 # Decisões e premissas · 17/12/2026
 
+## Hierarquia de testes e alvo único · 18/12/2026
+
+O VD determinou testar somente no Blender 5.3 e reduzir a frequência de testes de funções já validadas. N1 cobre função alterada e erro reproduzido; N2 cobre integrações afetadas; N3 verifica funções estáveis sem impacto a cada cinco lotes, ou antes quando mudar infraestrutura compartilhada. A cada dez lotes, rever necessidade e redundância dos testes. As frequências são a implementação inicial desta orientação e podem ser recalibradas pelo custo e defeitos encontrados. Contagem em `TESTES_ESTADO.md`. Manter evidências 5.2 históricas e o mínimo declarado no manifesto, sem afirmar que revisões futuras foram ensaiadas nessa versão.
+
+## Revisões por lote · 18/12/2026
+
+O VD solicitou aumentar o número de tarefas entre revisões, automatizar testes e reduzir tokens gastos repetindo processos. Adotar alvo inicial de 3 a 5 tarefas ou subtarefas relacionadas por revisão, com testes direcionados durante a implementação e regressão compartilhada ao final. Uma versão e um pacote por lote que altera recursos distribuídos. Dependências, critérios individuais, comparação com SketchUp e imutabilidade dos ZIPs permanecem. O coordenador reduz o lote se houver bloqueio ou risco que exija revisão isolada. Usar relatórios curtos e agentes com contexto mínimo por lote; a economia de tokens não foi quantificada.
+
+As regras a seguir registram decisões anteriores; a instrução de revisão por lote acima atualiza a granularidade de entrega.
+
 - Referência inicial escolhida pelo coordenador: SketchUp Desktop 27.0.300, Windows, en-US. Inventário em inglês e planejamento em português. [2021](../ANALISE_SKETCHUP_2021.md) e [atalhos](../ATALHOS_SKETCHUP.md) são referências históricas. Quando houver conflito, registrar ambas as versões e repetir no alvo.
 - Blender 5.3.0 Flatpak é o ambiente de ensaio. A extensão declara 5.2 como mínimo. Manter a verificação de 5.2 em INF-06.
 - Antecipar o contexto mínimo, o histórico e o isolamento para evitar que geometria e seleção precisem ser refeitas ao chegar a grupos. Deixar a interface completa de componentes para a etapa 10.

@@ -9,6 +9,8 @@ _ADDED_KEYMAPS: list[tuple[bpy.types.KeyMap, bpy.types.KeyMapItem]] = []
 # SketchUp mode bindings
 # (idname, key, value, shift, ctrl, alt, properties_dict)
 SKETCHUP_VIEW3D_SHORTCUTS = [
+    ('skp.paste', 'V', 'PRESS', False, True, False, {}),
+    ('skp.copy', 'C', 'PRESS', False, True, False, {}),
     ('skp.search_commands', 'S', 'PRESS', True, False, False, {}),
     # Core Selection & Drawing
     ("skp.exit_edit_context", 'ESC', 'PRESS', False, False, False, {}),
@@ -138,7 +140,7 @@ def install_sketchup_keymaps():
 _SELECTION = {'skp.select_all': 'SELECT', 'skp.select_none': 'DESELECT',
               'skp.select_inverse': 'INVERT'}
 _ACTIONS = {'skp.make_group', 'skp.make_component', 'skp.back_edges', 'skp.delete_selected',
-            'skp.redo', 'skp.undo', 'skp.zoom_window', *_SELECTION}
+            'skp.redo', 'skp.undo', 'skp.zoom_window', 'skp.paste', *_SELECTION}
 
 
 class SKP_OT_viewport_action(bpy.types.Operator):
@@ -158,6 +160,10 @@ class SKP_OT_viewport_action(bpy.types.Operator):
     def invoke(self, context, event):
         if self.action not in _ACTIONS:
             return {'CANCELLED'}
+        if self.action == 'skp.paste':
+            from .ui.toolbar import run
+            run(context, self.action)
+            return {'FINISHED'}
         if self.action == 'skp.back_edges':
             skp = context.scene.skp
             skp.show_back_edges = not skp.show_back_edges

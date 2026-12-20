@@ -6,11 +6,15 @@ A meta é permitir que quem modela no SketchUp continue usando os mesmos gestos 
 
 ## Como executar uma peça
 
-1. Ler a tarefa, a [base técnica](ARQUITETURA.md) e o [inventário](INVENTARIO.md). Escolher a primeira tarefa elegível. Manter uma mudança de comportamento ativa por vez.
+1. Ler a tarefa, a [base técnica](ARQUITETURA.md) e o [inventário](INVENTARIO.md). Partir da primeira tarefa elegível e organizar um lote de 3 a 5 tarefas ou subtarefas relacionadas, respeitando dependências. Integrar uma mudança de comportamento por vez e revisar o conjunto no fechamento do lote.
 2. MOSAICO-VM registra cenário, gestos, estados e resultados do grupo no Windows. O coordenador confronta o relato com a [ajuda](pesquisas/ajuda.md), reproduz conflitos e escreve a especificação com o [modelo](especificacoes/MODELO.md). Pesquisa independente pode ser antecipada se os pré-requisitos já estiverem completos.
 3. MOSAICO parte do código já existente. Para cada peça, executar o caso positivo, o negativo e o cancelamento. Se já atender, guardar o teste e evitar reimplementação. Se divergir, primeiro reproduzir a falha, depois corrigir e rodar a regressão.
 4. O coordenador compara os resultados por dimensão na [matriz](MATRIZ_PARIDADE.md). Uma diferença relevante reabre a peça. Uma limitação aceita exige justificativa, evidência e registro do VD em [decisões](DECISOES.md).
 5. Atualizar apenas os registros correspondentes no [backlog](backlog.json). Definir estado, caminho de evidência relativo a docs e, ao encerrar, horas reais em `horas_reais`. Executar na raiz `python3 docs/planejar.py` e depois `python3 docs/planejar.py --check`. Os arquivos gerados substituem as vistas anteriores. Para testar as regras em cópias temporárias, executar `python3 docs/validacoes/verificar_plano.py`.
+
+Por orientação do VD em 18/12/2026, consolidar revisão, regressão compartilhada e empacotamento por lote. Cada peça conserva seus critérios e testes direcionados. Usar a [automação de lotes](AUTOMACAO_LOTES.md) para executar perfis e produzir evidências resumidas. A revisão é a entrega integrada do lote, não cada alteração intermediária; pacotes existentes continuam imutáveis.
+
+Executar testes somente no Blender 5.3. Selecionar regressões pelo impacto: funções estáveis sem dependência afetada entram a cada cinco lotes; revisar necessidade dos testes a cada dez. O [estado dos testes](TESTES_ESTADO.md) registra a contagem e os motivos de antecipação.
 
 Estados das tarefas em ordem usual: Pendente → Em investigação → Especificado → Pronto → Em desenvolvimento → Em validação → Concluído. Bloqueado exige motivo na evidência. Uma tarefa documental pode saltar estados intermediários. Concluir exige pré-requisitos fechados e arquivo de evidência. Para a matriz, usar seis posições A/I/G/P/L/B com ? pendente, D divergente, P parcial, V validado ou N inaplicável e campo `prova` no grupo.
 

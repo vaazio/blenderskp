@@ -1,5 +1,17 @@
 # Histórico do BlenderSKP
 
+## [0.2.11](dist/blenderskp-0.2.11.zip) · 20/12/2026
+
+Paste por Edit, busca e Ctrl+V, com prévia sem alterar a cena, confirmação, cancelamento e preservação de hierarquia e vínculos internos. Copy de vértice isolado corrigido. Seis testes selecionados por impacto passaram no Blender 5.3.0, incluindo interação gráfica e Undo; manifesto do ZIP validado no mesmo Blender. [Evidências e limites](docs/validacoes/0.2.11/README.md). Paste limitado à raiz em Object Mode; Undo/Redo limpam o buffer; âncora de conjuntos provisória, comparação SketchUp pendente. Cut ainda ausente. Não instalado. A rotina de testes passa a usar apenas Blender 5.3, conforme orientação do VD.
+
+SHA-256 `c65d0fa188f0ffae07454ff6e0e02d8ee3c000e98ff13f7c3400376eaedcd443`
+
+## [0.2.10](dist/blenderskp-0.2.10.zip) · 18/12/2026
+
+Copy em Edit, busca e Ctrl+C guarda a seleção em buffer interno. Inclui malhas base, hierarquia mesh, transformações e vínculos entre instâncias copiadas. Testes de geometria, Ctrl+C, busca e recarga passaram em Blender 5.2.6 e 5.3.0. Pacote validado nos dois. [Limites em UI-04](docs/validacoes/UI-04.md). Paste/Cut ainda ausentes, buffer limpo ao carregar arquivo. Não instalado.
+
+SHA-256 `4a792ac27923d3ce6eca3e49444433ae760c871490c5c9280f39710ce564859f`
+
 ## [0.2.9](dist/blenderskp-0.2.9.zip) · 18/12/2026
 
 Hide na busca e no menu Edit para contêineres, malhas inteiras e elementos em edição. Limpa seleção e preserva geometria. Seleção parcial de malha solta na raiz fica desabilitada. [UI-04](docs/validacoes/UI-04.md) registra limites. Testes de Hide e busca passaram em Blender 5.2.6 e 5.3.0. Pacote validado nos dois. Não instalado, conforme instrução do VD.
