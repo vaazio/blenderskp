@@ -71,6 +71,7 @@ def _action(context, state, action):
     skp = context.scene.skp
     if command == 'toggle':
         state.expanded.symmetric_difference_update({name})
+        state.hits.clear()
     elif command == 'close':
         toggle_tray(context)
     elif command == 'panel':
@@ -149,7 +150,11 @@ def handle_tray(context, event, scale, bottom, top):
         return False
     if event.type in {'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}:
         delta = 52 if event.type == 'WHEELDOWNMOUSE' else -52
-        state.scroll = max(0, min(state.limit, state.scroll + delta))
+        new_scroll = max(0, min(state.limit, state.scroll + delta))
+        if new_scroll != state.scroll:
+            state.scroll = new_scroll
+            state.hits.clear()
+            state.hover = ()
         context.area.tag_redraw()
     elif event.type == 'LEFTMOUSE' and event.value == 'PRESS':
         if x <= context.region.width - (_width(context, state, scale) - 4) * scale:
@@ -179,6 +184,8 @@ class _Layout:
         self.scale = scale
         self.w = _width(context, state, scale)
         self.x = context.region.width - round(self.w * scale)
+        self.right = self.x + round(self.w * scale)
+        self.bottom = bottom
         self.top = top
         self.height = (top - bottom) / scale
         self.shader = gpu.shader.from_builtin('UNIFORM_COLOR')
@@ -187,10 +194,10 @@ class _Layout:
         state.hits.clear()
 
     def box(self, x, y, w, h, color, action=(), shade=None):
-        left = self.x + round(x * self.scale)
-        right = self.x + round((x + w) * self.scale)
-        high = self.top - round(max(y, self.clip) * self.scale)
-        low = self.top - round(min(y + h, self.height) * self.scale)
+        left = max(self.x, self.x + round(x * self.scale))
+        right = min(self.right, self.x + round((x + w) * self.scale))
+        high = min(self.top, self.top - round(max(y, self.clip) * self.scale))
+        low = max(self.bottom, self.top - round(min(y + h, self.height) * self.scale))
         if low >= high or left >= right:
             return
         if action:
@@ -363,7 +370,7 @@ def draw_tray(context, scale, bottom, top):
     ui.text(8, 1, 'Default Tray')
     ui.box(ui.w-18, 3, 13, 13, (.80,.26,.26,1), ('close', ''))
     ui.text(ui.w-16, 1, '×', width=13, size=12, color=PAPER)
-    ui.clip = 18
+    ui.clip = 19
     for name in PANELS:
         ui.section(name)
         if name in state.expanded:

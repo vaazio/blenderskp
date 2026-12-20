@@ -1,5 +1,11 @@
 # Histórico do BlenderSKP
 
+## [0.2.13](dist/blenderskp-0.2.13.zip) · 20/12/2026
+
+Lote UI-05, UI-06 e UI-07: barra principal com `skp.preferences` em Help/busca e controle adaptativo de `exit`/`more` preservando acesso aos excedentes e saída para o Blender em 100% e 150% mesmo em janelas estreitas; bandeja `Default Tray` com recorte estrito de hit-test (`clip = 19` e limites da região), limpeza de hits obsoletos ao rolar/alternar e bloqueio de cliques sobre geometria atrás dela; preferências locais isoladas em `preferences.json` (`skp.preferences`) com páginas `Accessibility`, `Shortcuts` e `Workspace`, motivo explícito para itens não implementados, cancelamento preservando estado anterior, persistência ao reabrir e restauração sem alterar preferências ou atalhos nativos do Blender. Perfis `ui-core` (6/6), `ui-gui` (2/2), `paste-gui` (1/1) e `test_batch_runner.py` (11/11) aprovados; manifesto do ZIP validado no Blender 5.3.0 ([evidências](docs/validacoes/0.2.13/README.md)). Não instalado.
+
+SHA-256 `4543730ee37de191bbd7966227baf56c68694b0a1b6876a660064515cff79ef6`
+
 ## [0.2.12](dist/blenderskp-0.2.12.zip) · 20/12/2026
 
 Clipboard em snapshot Python puro (sobrevive a Undo/Redo); paridade 3D do Paste com âncora `(min_x, min_y, min_z)` mundial combinada, ativação de `Move` ao confirmar (`Select` ao cancelar) e colagem de geometria solta em contexto aberto preservando instâncias; `Cut` (`skp.cut`) em Edit > Cut, busca e `Ctrl+X` com remoção parcial de face (`FACES_ONLY`) ou face+arestas; Undo de Cut, Hide e Paste restaura estado sem seleção e preserva clipboard. Todos os perfis (`ui-core`, `ui-gui`, `paste-core`, `paste-gui`) passaram no Blender 5.3.0 e o manifesto do ZIP foi validado. [Evidências e limite arquitetural de grupo/componente em contexto aberto](docs/validacoes/0.2.12/README.md). Não instalado.

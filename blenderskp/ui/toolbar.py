@@ -54,6 +54,7 @@ LABELS = {
     'ISO': 'Iso', 'TOP': 'Top', 'FRONT': 'Front', 'RIGHT': 'Right',
     'LEFT': 'Left', 'BACK': 'Back', 'zoom_window': 'Zoom Window',
     'skp.clear_guides': 'Delete Guides', 'wm.search_menu': 'Search Commands…',
+    'skp.preferences': 'Preferences…',
     'help': 'Shortcuts & Navigation', 'skp.install_app_template': 'Install Startup Template',
     'TOPBAR_MT_file_import': 'Import…', 'TOPBAR_MT_file_export': 'Export…',
 }
@@ -69,7 +70,7 @@ MENUS = {
                'ISO', 'TOP', 'FRONT', 'BACK', 'LEFT', 'RIGHT'),
     'Draw': ('line', 'arc', 'rectangle', 'circle'),
     'Tools': ('select', 'eraser', *GROUPS[2], 'followme', 'tape', 'paint', 'skp.clear_guides'),
-    'Help': ('help', 'skp.search_commands', 'wm.search_menu', 'skp.install_app_template', 'exit'),
+    'Help': ('help', 'skp.search_commands', 'wm.search_menu', 'skp.preferences', 'skp.install_app_template', 'exit'),
 }
 # SketchUp 2027 Qt6 / Trimble Modus Light UI Palette (measured from SketchUp 27.0.300)
 BAR = (0.945, 0.945, 0.965, 1.0)     # #F1F1F6 toolbar / menubar
@@ -107,7 +108,8 @@ def layout(width, height, menu=''):
             break
         controls.append((name, x, height-21, size, 21))
         x += size
-    right = max(0, width - 133)
+    exit_w = min(129, max(48, width - 34)) if width >= 52 else max(1, width)
+    right = max(0, width - exit_w - 4) if width >= 52 else 0
     y = height - 57
     x = 9
     overflow = []
@@ -124,7 +126,7 @@ def layout(width, height, menu=''):
         x += 7
     if overflow and right >= 26:
         controls.append(('more', right-26, y, 24, 34))
-    controls.append(('exit', right, y, min(width, 129), 34))
+    controls.append(('exit', right, y, min(width - right, exit_w), 34))
     if menu:
         anchor = next((c for c in controls if c[0] == menu), None)
         if not anchor and menu in MENUS:
@@ -141,7 +143,7 @@ def layout(width, height, menu=''):
             available = right if ceiling > height-59 else width
             left = max(0, min(anchor[1], available-size*((len(items)+rows-1)//rows)))
             for i, item in enumerate(items):
-                controls.append(('/'+item, left + size*(i//rows), ceiling-23*(i%rows+1), size, 23))
+                controls.append(('/'+item, left + size*(i//rows), max(27, ceiling-23*(i%rows+1)), size, 23))
     return tuple(controls)
 
 

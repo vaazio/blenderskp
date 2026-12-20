@@ -115,7 +115,8 @@ class BatchRunnerTests(unittest.TestCase):
         self.assertEqual(summary["blender_version"], "5.3.42 test-build")
         with (run_batch.ROOT / run_batch.MANIFEST).open("rb") as manifest:
             self.assertEqual(summary["extension_version"], tomllib.load(manifest)["version"])
-        self.assertEqual(len(summary["tests"]), 3)
+        expected_count = len(json.loads(run_batch.PROFILES.read_text(encoding="utf-8"))["ui-core"]["tests"])
+        self.assertEqual(len(summary["tests"]), expected_count)
         configs = set()
         pids = set()
         for result in summary["tests"]:
@@ -128,8 +129,8 @@ class BatchRunnerTests(unittest.TestCase):
             self.assertIn("diagnóstico completo", log)
             self.assertTrue(result["passed"])
             self.assertEqual(result["argv"][:2], [sys.executable, str(self.fake)])
-        self.assertEqual(len(configs), 3)
-        self.assertEqual(len(pids), 3)
+        self.assertEqual(len(configs), expected_count)
+        self.assertEqual(len(pids), expected_count)
         for path in (
             run_batch.MANIFEST, "app_template/startup.blend", "tests/test_command_state.py",
             "scripts/run_batch.py", "scripts/test_profiles.json",

@@ -13,6 +13,18 @@
       {
         "script": "tests/test_hide_selection.py",
         "marker": "PASS Hide group descendants, edit face, empty selection, reveal and topology"
+      },
+      {
+        "script": "tests/test_ui05_toolbar.py",
+        "marker": "PASS UI-05 toolbar order, 100%/150% overflow and exit preserved"
+      },
+      {
+        "script": "tests/test_ui06_tray.py",
+        "marker": "PASS UI-06 tray order, expand/collapse, scroll, clipping and click blocking"
+      },
+      {
+        "script": "tests/test_ui07_preferences.py",
+        "marker": "PASS UI-07 isolated preferences, cancel, reopen persistence, shortcut reset and native isolation"
       }
     ]
   },

@@ -71,10 +71,10 @@ ID|Peça|Quem|Após|h|Aceite|Estado
 UI-01|Observar janela e barras|V|INF-07|3|Registrar cenário inicial, sequência, resultado, cancelamento e limite de janela e barras. Indexar todos os comandos do grupo ou justificar indisponibilidade.|[Concluído](validacoes/UI-01.md)
 UI-02|Especificar janela e barras|C|UI-01|2|Relacionar estados, eventos, invariantes e divergências à evidência e ao código. Definir tolerância e teste negativo.|[Concluído](especificacoes/UI-02.md)
 UI-03|Ajustar viewport|M|UI-02|4|Sem região sobreposta em 1366×768 e 1920×1080|[Concluído](validacoes/UI-03.md)
-UI-04|Organizar menus e busca|M|UI-03|4|Cada entrada acessível dispara o operador esperado ou informa indisponibilidade|[Em desenvolvimento](validacoes/UI-04.md)
-UI-05|Ordenar barras|M|UI-04|4|Excedentes acessíveis com escala de 100% e 150%|Pendente
-UI-06|Organizar bandeja|M|UI-05|4|Expandir e recolher preserva área clicável|Pendente
-UI-07|Restaurar preferências|M|UI-06|4|Reabrir conserva escolhas locais e permite redefinir atalhos|Pendente
+UI-04|Organizar menus e busca|M|UI-03|4|Cada entrada acessível dispara o operador esperado ou informa indisponibilidade|[Concluído](validacoes/UI-04.md)
+UI-05|Ordenar barras|M|UI-04|4|Excedentes acessíveis com escala de 100% e 150%|[Concluído](validacoes/UI-05.md)
+UI-06|Organizar bandeja|M|UI-05|4|Expandir e recolher preserva área clicável|[Concluído](validacoes/UI-06.md)
+UI-07|Restaurar preferências|M|UI-06|4|Reabrir conserva escolhas locais e permite redefinir atalhos|[Concluído](validacoes/UI-07.md)
 UI-08|Desenhar eixos e grade|M|UI-07|4|Visibilidade independente da captura de pontos|Pendente
 UI-09|Revisar janela e barras|C|UI-08|2|Repetir os casos do grupo no Blender e comparar com a VM. Anexar teste, captura quando visual e regressão do grupo anterior.|Pendente
 

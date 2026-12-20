@@ -1,5 +1,9 @@
 # Decisões e premissas · 17/12/2026
 
+## Limitação provisória aceita em UI-04 · 20/12/2026
+
+O VD autorizou registrar como limitação provisória aceita a recusa explícita de colar um grupo ou componente (`bpy.types.Object`) dentro de outro grupo/componente aberto em `EDIT_MESH`, encerrando `UI-04` na versão `0.2.12` para seguir ao próximo lote (`UI-05`–`UI-07`). Justificativa: no Blender, objetos filhos não coexistem em seleção editável dentro de `EDIT_MESH` nem se propagam pelo datablock `Mesh` compartilhado entre instâncias de componente; a solução de contêineres aninhados em edição fica endereçada para a Etapa 10 (Organização/Componentes). Evidências em [0.2.12](validacoes/0.2.12/README.md) e [UI-04](validacoes/UI-04.md).
+
 ## Hierarquia de testes e alvo único · 18/12/2026
 
 O VD determinou testar somente no Blender 5.3 e reduzir a frequência de testes de funções já validadas. N1 cobre função alterada e erro reproduzido; N2 cobre integrações afetadas; N3 verifica funções estáveis sem impacto a cada cinco lotes, ou antes quando mudar infraestrutura compartilhada. A cada dez lotes, rever necessidade e redundância dos testes. As frequências são a implementação inicial desta orientação e podem ser recalibradas pelo custo e defeitos encontrados. Contagem em `TESTES_ESTADO.md`. Manter evidências 5.2 históricas e o mínimo declarado no manifesto, sem afirmar que revisões futuras foram ensaiadas nessa versão.

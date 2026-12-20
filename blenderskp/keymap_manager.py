@@ -55,6 +55,67 @@ _TARGETS = {(key, shift, ctrl, alt): op
             for op, key, _, shift, ctrl, alt, _ in SKETCHUP_VIEW3D_SHORTCUTS}
 
 
+def effective_shortcuts(overrides: dict | None = None):
+    """Return SKETCHUP_VIEW3D_SHORTCUTS with local BlenderSKP overrides applied."""
+    if overrides is None:
+        try:
+            from . import preferences_store
+            overrides = preferences_store.load().get("shortcuts", {})
+        except Exception:
+            overrides = {}
+    entries = []
+    seen_overridden = set()
+    for op, key, value, shift, ctrl, alt, props in SKETCHUP_VIEW3D_SHORTCUTS:
+        ov = overrides.get(op) if overrides else None
+        if ov and ov.get("key"):
+            if op in seen_overridden:
+                continue
+            seen_overridden.add(op)
+            entries.append((
+                op,
+                ov["key"].upper(),
+                value,
+                bool(ov.get("shift", False)),
+                bool(ov.get("ctrl", False)),
+                bool(ov.get("alt", False)),
+                props,
+            ))
+        else:
+            entries.append((op, key, value, shift, ctrl, alt, props))
+    return entries
+
+
+def shortcut_label(op_id: str, overrides: dict | None = None) -> str:
+    """Format the active BlenderSKP shortcut for op_id."""
+    for op, key, _, shift, ctrl, alt, _ in effective_shortcuts(overrides):
+        if op == op_id:
+            parts = []
+            if ctrl:
+                parts.append("Ctrl")
+            if shift:
+                parts.append("Shift")
+            if alt:
+                parts.append("Alt")
+            parts.append(key.title() if len(key) > 1 else key)
+            return "+".join(parts)
+    return ""
+
+
+def rebuild_targets(overrides: dict | None = None):
+    """Rebuild modal shortcut targets without touching active Blender keymaps."""
+    global _TARGETS
+    entries = effective_shortcuts(overrides)
+    _TARGETS = {(key, shift, ctrl, alt): op for op, key, _, shift, ctrl, alt, _ in entries}
+
+
+def refresh_shortcuts(overrides: dict | None = None):
+    """Rebuild modal shortcut targets and reinstall active SketchUp keymaps if enabled."""
+    rebuild_targets(overrides)
+    wm = getattr(bpy.context, "window_manager", None)
+    if wm and hasattr(wm, "skp") and wm.skp.sketchup_mode:
+        install_sketchup_keymaps(overrides=overrides)
+
+
 def viewport_modal(modal):
     """Route UI events before handling geometry or measurements in any CAD tool."""
     def dispatch(self, context, event):
@@ -82,7 +143,7 @@ def finish_shortcut(tool, context, target):
     return {'FINISHED', 'PASS_THROUGH'}
 
 
-def install_sketchup_keymaps():
+def install_sketchup_keymaps(overrides: dict | None = None):
     """Register SketchUp shortcuts into the active addon keyconfig."""
     remove_sketchup_keymaps()
     wm = bpy.context.window_manager
@@ -90,6 +151,7 @@ def install_sketchup_keymaps():
         return
 
     kc = wm.keyconfigs.addon
+    entries = effective_shortcuts(overrides)
     # Object Mode and Mesh get events before the generic 3D View keymap.
     # Register once per mode so a cancelled operation cannot run twice.
     mode_maps = []
@@ -99,7 +161,7 @@ def install_sketchup_keymaps():
         for key, mod_any in [('LEFTMOUSE', True), ('ESC', False)]:
             item = km.keymap_items.new('skp.navigation_drag', key, 'PRESS', any=mod_any, head=True)
             _ADDED_KEYMAPS.append((km, item))
-        for operator, key, value, shift, ctrl, alt, props in SKETCHUP_VIEW3D_SHORTCUTS:
+        for operator, key, value, shift, ctrl, alt, props in entries:
             if operator in _ACTIONS:
                 props = {'action': operator}
                 operator = 'skp.viewport_action'

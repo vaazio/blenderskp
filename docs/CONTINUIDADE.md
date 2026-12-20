@@ -15,10 +15,10 @@ Atualizado em 20/12/2026.
 
 ## Estado confirmado nos arquivos
 
-- Manifesto e último ZIP local: **0.2.12** (`dist/blenderskp-0.2.12.zip`, SHA-256 `bddc57eea9a21bc6362316465addc0faa5af5e9860b46f684747f26014a427ae`), preservando `dist/blenderskp-0.2.10.zip` e `dist/blenderskp-0.2.11.zip`.
-- Cadência de testes (`docs/TESTES_ESTADO.md`): Blender 5.3 exclusivo; 2/5 lotes concluídos (`0.2.12`).
-- Lote `0.2.12` (`UI-04`) implementado, validado nos 4 perfis (`ui-core`, `ui-gui`, `paste-core`, `paste-gui`) no Blender 5.3.0 e empacotado (`docs/validacoes/0.2.12/README.md`). `UI-04` permanece `Em desenvolvimento` apenas pelo limite arquitetural documentado de colagem de grupo/componente dentro de contexto `EDIT_MESH` aberto.
+- Manifesto e último ZIP local: **0.2.13** (`dist/blenderskp-0.2.13.zip`, SHA-256 `4543730ee37de191bbd7966227baf56c68694b0a1b6876a660064515cff79ef6`), preservando `dist/blenderskp-0.2.10.zip`, `dist/blenderskp-0.2.11.zip` e `dist/blenderskp-0.2.12.zip`.
+- Cadência de testes (`docs/TESTES_ESTADO.md`): Blender 5.3 exclusivo; 3/5 lotes concluídos (`0.2.13`).
+- Lote `0.2.13` (`UI-05`, `UI-06`, `UI-07`) implementado, validado (`ui-core` 6/6, `ui-gui` 2/2, `paste-gui` 1/1 no Blender 5.3.0; `test_batch_runner.py` 11/11) e empacotado (`docs/validacoes/0.2.13/README.md`). Não instalado.
 
 ## Próxima etapa
 
-Publicação/tag `v0.2.12` via `fedora/t3q` (após confirmação do estado de `v0.2.11`), sem instalar a extensão. Próximo lote planejado (`UI-05` ou sequência definida no backlog) deve iniciar em nova sessão.
+Publicação/tag `v0.2.13` via `fedora/t3q` (sem instalar a extensão). Próximo lote planejado (`UI-08` / sequência definida no backlog) deve iniciar em nova sessão.

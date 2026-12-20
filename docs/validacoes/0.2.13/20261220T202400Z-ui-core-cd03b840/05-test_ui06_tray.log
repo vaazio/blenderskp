@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/vd/.cache/blenderskp-batch/run-38uufo_q/source/tests/test_ui06_tray.py", line 111, in <module>
+    run()
+    ~~~^^
+  File "/home/vd/.cache/blenderskp-batch/run-38uufo_q/source/tests/test_ui06_tray.py", line 63, in run
+    tray_overlay.draw_tray(ctx, scale, bottom, top)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vd/.cache/blenderskp-batch/run-38uufo_q/source/blenderskp/ui/tray_overlay.py", line 365, in draw_tray
+    ui = _Layout(context, state, scale, bottom, top)
+  File "/home/vd/.cache/blenderskp-batch/run-38uufo_q/source/blenderskp/ui/tray_overlay.py", line 191, in __init__
+    self.shader = gpu.shader.from_builtin('UNIFORM_COLOR')
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+SystemError: GPU functions for drawing requires the gpu module to be initialized. See gpu.init.
+
+Error: script failed, file: '/home/vd/.cache/blenderskp-batch/run-38uufo_q/source/tests/test_ui06_tray.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

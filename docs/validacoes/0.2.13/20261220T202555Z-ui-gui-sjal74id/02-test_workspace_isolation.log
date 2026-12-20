@@ -1,0 +1,8 @@
+PASS clicks
+PASS windows, tray and snap
+00:05.527  blend            | Read blend: "/tmp/tmpu__3mrna/test.blend"
+Info: Saved copy as "test.blend"
+PASS lifecycle
+00:06.570  blend            | Saved session recovery to "/tmp/quit.blend"
+
+Blender quit

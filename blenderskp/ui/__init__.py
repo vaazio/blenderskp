@@ -3,7 +3,7 @@
 import bmesh
 import bpy
 
-from . import default_tray, toolbar, command_search, hide_selection, geometry_clipboard, geometry_paste
+from . import default_tray, toolbar, command_search, hide_selection, geometry_clipboard, geometry_paste, preferences_dialog
 
 _pending_undo_deselect = False
 
@@ -44,6 +44,7 @@ def register():
     geometry_paste.register()
     hide_selection.register()
     command_search.register()
+    preferences_dialog.register()
     toolbar.register()
     default_tray.register()
     bpy.app.handlers.undo_pre.append(_on_undo_pre)
@@ -55,6 +56,7 @@ def unregister():
     bpy.app.handlers.undo_pre.remove(_on_undo_pre)
     default_tray.unregister()
     toolbar.unregister()
+    preferences_dialog.unregister()
     command_search.unregister()
     hide_selection.unregister()
     geometry_paste.unregister()

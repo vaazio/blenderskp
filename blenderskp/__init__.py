@@ -9,7 +9,7 @@ from __future__ import annotations
 import bpy
 from bpy.app.handlers import persistent
 
-from . import cursors, icons, keymap_manager, mode_manager, properties, tools, ui, vcb
+from . import cursors, icons, keymap_manager, mode_manager, preferences_store, properties, tools, ui, vcb
 
 
 def _activate_open_workspaces():
@@ -24,6 +24,7 @@ def _activate_open_workspaces():
         screens = [w.screen for w in wm.windows if mode_manager.is_sketchup_workspace(w.workspace)]
         if screens:
             mode_manager.activate_sketchup_mode(ctx, screens_override=screens)
+            preferences_store.apply_to_context(ctx, reinstall_keymaps=False)
 
 
 @persistent
